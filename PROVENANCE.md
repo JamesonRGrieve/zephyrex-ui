@@ -24,6 +24,7 @@ edit.
 | ----------------------------------- | -------- | --------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------ |
 | **shadcn/ui** (new-york)            | MIT      | <https://github.com/shadcn-ui/ui> (registry <https://ui.shadcn.com/r/styles/new-york/>) | `shadcn/`: button, card, badge, input, label, separator, switch, progress, alert, skeleton |
 | **Motion Primitives** (ibelick)     | MIT      | <https://github.com/ibelick/motion-primitives> (`components/core/`)                     | `motion-primitives/`: text-shimmer, animated-number, text-loop                             |
+| **Magic UI** (magicuidesign)        | MIT      | <https://github.com/magicuidesign/magicui> (`apps/www/registry/magicui/`)               | `magicui/`: marquee, number-ticker                                                         |
 | **dynamic-form** (`@jgrieve/forms`) | AGPL-3.0 | <https://github.com/JamesonRGrieve/dynamic-form>                                        | `forms/`: linked dependency, re-exported                                                   |
 
 More permissive/copyleft libraries are added the same way. Excluded on purpose

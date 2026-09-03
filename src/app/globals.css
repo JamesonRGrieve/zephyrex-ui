@@ -55,6 +55,32 @@
   --duration-fast: 200ms;
   --duration-base: 400ms;
   --duration-slow: 700ms;
+
+  /*
+   * Animation utilities consumed by vendored components (unmodified). Magic UI's
+   * Marquee renders `animate-marquee` / `animate-marquee-vertical` classes and
+   * expects the consumer's theme to define them — so they live here, in our
+   * config, never edited into the vendored component.
+   */
+  --animate-marquee: marquee var(--duration) linear infinite;
+  --animate-marquee-vertical: marquee-vertical var(--duration) linear infinite;
+
+  @keyframes marquee {
+    from {
+      transform: translateX(0);
+    }
+    to {
+      transform: translateX(calc(-100% - var(--gap)));
+    }
+  }
+  @keyframes marquee-vertical {
+    from {
+      transform: translateY(0);
+    }
+    to {
+      transform: translateY(calc(-100% - var(--gap)));
+    }
+  }
 }
 
 @layer base {
