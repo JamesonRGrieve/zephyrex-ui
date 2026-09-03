@@ -62,7 +62,7 @@ module.exports = {
   options: {
     doNotFollow: { path: 'node_modules' },
     exclude: {
-      path: ['node_modules', 'dist', 'storybook-static', '\\.test\\.', '\\.stories\\.'],
+      path: ['node_modules', 'dist', 'storybook-static', 'src/vendor/', '\\.test\\.', '\\.stories\\.'],
     },
     tsConfig: { fileName: 'tsconfig.json' },
     enhancedResolveOptions: {

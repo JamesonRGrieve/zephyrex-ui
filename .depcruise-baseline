@@ -1,5 +1,7 @@
 {
-  "strict": [],
+  "strict": [
+    "no-orphans"
+  ],
   "totals": {
     "totalViolations": 0
   },
