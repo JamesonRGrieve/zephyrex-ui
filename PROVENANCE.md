@@ -20,17 +20,17 @@ edit.
 
 ## Vendored sources
 
-| Source                              | License  | Upstream                                                                                | Components (`src/vendor/<dir>/`)                                                           |
-| ----------------------------------- | -------- | --------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------ |
-| **shadcn/ui** (new-york)            | MIT      | <https://github.com/shadcn-ui/ui> (registry <https://ui.shadcn.com/r/styles/new-york/>) | `shadcn/`: button, card, badge, input, label, separator, switch, progress, alert, skeleton |
-| **Motion Primitives** (ibelick)     | MIT      | <https://github.com/ibelick/motion-primitives> (`components/core/`)                     | `motion-primitives/`: text-shimmer, animated-number, text-loop                             |
-| **Magic UI** (magicuidesign)        | MIT      | <https://github.com/magicuidesign/magicui> (`apps/www/registry/magicui/`)               | `magicui/`: marquee, number-ticker                                                         |
-| **Vengeance UI** (Ashutoshx7)       | MIT      | <https://github.com/Ashutoshx7/VengenceUI> (`src/components/ui/`)                       | `vengeance/`: candy-button, flip-text, glow-border-card                                    |
-| **Watermelon UI** (WatermelonCorp)  | MIT      | <https://github.com/WatermelonCorp/watermelon-platform> (`src/components/ui/`)          | `watermelon/`: progressive-blur, resilient-image, kbd                                      |
-| **Aceternity UI** (Manu Arora)      | MIT      | <https://ui.aceternity.com/components> (registry `ui.aceternity.com/registry/`)         | `aceternity/`: spotlight, background-gradient, text-generate-effect                        |
-| **Cult UI** (nolly-studio)          | MIT      | <https://github.com/nolly-studio/cult-ui> (`apps/www/registry/default/ui/`)             | `cult-ui/`: bg-animate-button, texture-button, gradient-heading                            |
-| **Fancy** (danielpetho)             | MIT      | <https://github.com/danielpetho/fancy> (`src/fancy/components/text/`)                   | `fancy/`: breathing-text, typewriter, scramble-in                                          |
-| **dynamic-form** (`@jgrieve/forms`) | AGPL-3.0 | <https://github.com/JamesonRGrieve/dynamic-form>                                        | `forms/`: linked dependency, re-exported                                                   |
+| Source                              | License  | Upstream                                                                                | Components (`src/vendor/<dir>/`)                                                                                               |
+| ----------------------------------- | -------- | --------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------ |
+| **shadcn/ui** (new-york)            | MIT      | <https://github.com/shadcn-ui/ui> (registry <https://ui.shadcn.com/r/styles/new-york/>) | `shadcn/`: canonical primitives — button, card, badge, input, label, separator, switch, progress, alert, skeleton, scroll-area |
+| **Motion Primitives** (ibelick)     | MIT      | <https://github.com/ibelick/motion-primitives> (`components/core/` + `hooks/`)          | `motion-primitives/`: full core set (33 components) + internal hooks (useClickOutside, usePreventScroll)                       |
+| **Magic UI** (magicuidesign)        | MIT      | <https://github.com/magicuidesign/magicui> (`apps/www/registry/magicui/`)               | `magicui/`: full distinctive set (78); `tweet-card` + `client-tweet-card` vendored as-is (need react-tweet + network)          |
+| **Vengeance UI** (Ashutoshx7)       | MIT      | <https://github.com/Ashutoshx7/VengenceUI> (`src/components/ui/`)                       | `vengeance/`: candy-button, flip-text, glow-border-card                                                                        |
+| **Watermelon UI** (WatermelonCorp)  | MIT      | <https://github.com/WatermelonCorp/watermelon-platform> (`src/components/ui/`)          | `watermelon/`: progressive-blur, resilient-image, kbd                                                                          |
+| **Aceternity UI** (Manu Arora)      | MIT      | <https://ui.aceternity.com/components> (registry `ui.aceternity.com/registry/`)         | `aceternity/`: spotlight, background-gradient, text-generate-effect                                                            |
+| **Cult UI** (nolly-studio)          | MIT      | <https://github.com/nolly-studio/cult-ui> (`apps/www/registry/default/ui/`)             | `cult-ui/`: bg-animate-button, texture-button, gradient-heading                                                                |
+| **Fancy** (danielpetho)             | MIT      | <https://github.com/danielpetho/fancy> (`src/fancy/components/text/`)                   | `fancy/`: breathing-text, typewriter, scramble-in                                                                              |
+| **dynamic-form** (`@jgrieve/forms`) | AGPL-3.0 | <https://github.com/JamesonRGrieve/dynamic-form>                                        | `forms/`: linked dependency, re-exported                                                                                       |
 
 More permissive/copyleft libraries are added the same way. Excluded on purpose
 (paid / noncommercial / source-available, non-OSI): GSAP, React Bits, OriginKit,

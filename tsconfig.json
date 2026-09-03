@@ -30,6 +30,9 @@
     "paths": {
       "@/hooks/useClickOutside": ["./src/vendor/motion-primitives/hooks/useClickOutside"],
       "@/hooks/usePreventScroll": ["./src/vendor/motion-primitives/hooks/usePreventScroll"],
+      "@/components/ui/button": ["./src/vendor/shadcn/button"],
+      "@/components/ui/scroll-area": ["./src/vendor/shadcn/scroll-area"],
+      "@/registry/magicui/tweet-card": ["./src/vendor/magicui/tweet-card"],
       "@/*": ["./src/*"],
       "@/zephyrex-ui/*": ["./src/*"]
     }

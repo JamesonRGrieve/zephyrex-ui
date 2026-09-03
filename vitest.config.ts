@@ -10,6 +10,11 @@ export default defineConfig({
       // hooks a vendored component imports via `@/hooks/*`.
       '@/hooks/useClickOutside': resolve(__dirname, 'src/vendor/motion-primitives/hooks/useClickOutside.tsx'),
       '@/hooks/usePreventScroll': resolve(__dirname, 'src/vendor/motion-primitives/hooks/usePreventScroll.tsx'),
+      // Vendored components that reference shadcn primitives or a sibling
+      // component resolve to our canonical vendored copies (config-only).
+      '@/components/ui/button': resolve(__dirname, 'src/vendor/shadcn/button.tsx'),
+      '@/components/ui/scroll-area': resolve(__dirname, 'src/vendor/shadcn/scroll-area.tsx'),
+      '@/registry/magicui/tweet-card': resolve(__dirname, 'src/vendor/magicui/tweet-card.tsx'),
       '@': resolve(__dirname, 'src'),
       '@/zephyrex-ui': resolve(__dirname, 'src'),
     },
