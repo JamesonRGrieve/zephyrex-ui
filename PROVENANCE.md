@@ -26,6 +26,7 @@ edit.
 | **Motion Primitives** (ibelick)     | MIT      | <https://github.com/ibelick/motion-primitives> (`components/core/`)                     | `motion-primitives/`: text-shimmer, animated-number, text-loop                             |
 | **Magic UI** (magicuidesign)        | MIT      | <https://github.com/magicuidesign/magicui> (`apps/www/registry/magicui/`)               | `magicui/`: marquee, number-ticker                                                         |
 | **Vengeance UI** (Ashutoshx7)       | MIT      | <https://github.com/Ashutoshx7/VengenceUI> (`src/components/ui/`)                       | `vengeance/`: candy-button, flip-text, glow-border-card                                    |
+| **Watermelon UI** (WatermelonCorp)  | MIT      | <https://github.com/WatermelonCorp/watermelon-platform> (`src/components/ui/`)          | `watermelon/`: progressive-blur, resilient-image, kbd                                      |
 | **dynamic-form** (`@jgrieve/forms`) | AGPL-3.0 | <https://github.com/JamesonRGrieve/dynamic-form>                                        | `forms/`: linked dependency, re-exported                                                   |
 
 More permissive/copyleft libraries are added the same way. Excluded on purpose
