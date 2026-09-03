@@ -1,6 +1,6 @@
 {
-  "componentsTotal": 30,
-  "sourcesTotal": 34,
+  "componentsTotal": 0,
+  "sourcesTotal": 4,
   "componentsMissingStoriesCount": 0,
   "sourcesMissingTestsCount": 2,
   "componentsMissingStories": [],

@@ -6,6 +6,10 @@ export default defineConfig({
   plugins: [react()],
   resolve: {
     alias: {
+      // Exact aliases (listed first, first match wins) for library-internal
+      // hooks a vendored component imports via `@/hooks/*`.
+      '@/hooks/useClickOutside': resolve(__dirname, 'src/vendor/motion-primitives/hooks/useClickOutside.tsx'),
+      '@/hooks/usePreventScroll': resolve(__dirname, 'src/vendor/motion-primitives/hooks/usePreventScroll.tsx'),
       '@': resolve(__dirname, 'src'),
       '@/zephyrex-ui': resolve(__dirname, 'src'),
     },
@@ -23,7 +27,15 @@ export default defineConfig({
       provider: 'v8',
       reporter: ['text', 'html'],
       include: ['src/**/*.{ts,tsx}'],
-      exclude: ['node_modules/**', 'dist/**', '**/*.test.{ts,tsx}', '**/*.stories.{ts,tsx}', 'src/index.ts', 'src/app/**'],
+      exclude: [
+        'node_modules/**',
+        'dist/**',
+        '**/*.test.{ts,tsx}',
+        '**/*.stories.{ts,tsx}',
+        'src/index.ts',
+        'src/app/**',
+        'src/vendor/**',
+      ],
     },
   },
 });

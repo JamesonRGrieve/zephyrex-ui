@@ -15,7 +15,11 @@ import { extname, join, relative, resolve } from 'node:path';
 const ROOT = resolve(process.cwd(), 'src');
 const OUT = resolve(process.cwd(), '.symmetry-coverage.json');
 
-const SKIP_DIRS = new Set(['app', 'node_modules', 'dist', '__generated__']);
+// `vendor` holds byte-exact, unmodified third-party components: outside our
+// gates (like biome/eslint/tsc/knip/depcruise). We still add stories/tests for
+// the ones that work, but the ratchet must not mandate coverage for code we may
+// not touch — some upstream components can't run standalone and are left as-is.
+const SKIP_DIRS = new Set(['app', 'node_modules', 'dist', '__generated__', 'vendor']);
 const STORY_RE = /\.stories\.(ts|tsx|mdx|js|jsx)$/;
 const TEST_RE = /\.test\.(ts|tsx|js|jsx)$/;
 const SOURCE_RE = /\.(ts|tsx)$/;

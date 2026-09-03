@@ -28,6 +28,8 @@
     "incremental": true,
     "types": ["node", "vitest/globals", "@testing-library/jest-dom"],
     "paths": {
+      "@/hooks/useClickOutside": ["./src/vendor/motion-primitives/hooks/useClickOutside"],
+      "@/hooks/usePreventScroll": ["./src/vendor/motion-primitives/hooks/usePreventScroll"],
       "@/*": ["./src/*"],
       "@/zephyrex-ui/*": ["./src/*"]
     }
