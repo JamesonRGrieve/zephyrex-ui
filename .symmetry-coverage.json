@@ -1,0 +1,11 @@
+{
+  "componentsTotal": 13,
+  "sourcesTotal": 17,
+  "componentsMissingStoriesCount": 0,
+  "sourcesMissingTestsCount": 2,
+  "componentsMissingStories": [],
+  "sourcesMissingTests": [
+    "src/forms/index.ts",
+    "src/index.ts"
+  ]
+}

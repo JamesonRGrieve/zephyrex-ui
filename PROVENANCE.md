@@ -1,0 +1,31 @@
+<!-- SPDX-License-Identifier: AGPL-3.0-or-later -->
+
+# Provenance
+
+Component libraries are brought in as **byte-exact vendored copies** under
+`src/vendor/<source>/`. The vendored files are **unmodified** — not reformatted,
+not relicensed, not adapted. Provenance and licensure are recorded in the
+`vendor:` import commit message for each source and summarized here.
+
+Vendored code is deliberately **excluded** from this repo's formatter, linter,
+Biome, and strict typecheck (so the do-not-modify rule holds); it is compiled by
+Vitest / Storybook at runtime. Where a vendored file cannot work without editing
+it, it is left as-is.
+
+Stories and tests co-located next to each vendored component are **ours** (they
+exercise the vendored component's props and behavior); the components themselves
+are untouched. The `@/lib/utils` import used by several sources resolves via this
+repo's `@/*` → `src/*` path alias to our `cn` helper — a config alias, not a code
+edit.
+
+## Vendored sources
+
+| Source                              | License  | Upstream                                                                                | Components (`src/vendor/<dir>/`)                                                           |
+| ----------------------------------- | -------- | --------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------ |
+| **shadcn/ui** (new-york)            | MIT      | <https://github.com/shadcn-ui/ui> (registry <https://ui.shadcn.com/r/styles/new-york/>) | `shadcn/`: button, card, badge, input, label, separator, switch, progress, alert, skeleton |
+| **Motion Primitives** (ibelick)     | MIT      | <https://github.com/ibelick/motion-primitives> (`components/core/`)                     | `motion-primitives/`: text-shimmer, animated-number, text-loop                             |
+| **dynamic-form** (`@jgrieve/forms`) | AGPL-3.0 | <https://github.com/JamesonRGrieve/dynamic-form>                                        | `forms/`: linked dependency, re-exported                                                   |
+
+More permissive/copyleft libraries are added the same way. Excluded on purpose
+(paid / noncommercial / source-available, non-OSI): GSAP, React Bits, OriginKit,
+Skiper UI, HorizonX, Animmaster Lib.
