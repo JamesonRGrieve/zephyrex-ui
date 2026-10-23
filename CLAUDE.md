@@ -8,8 +8,8 @@ commercially-usable (OSI-licensed) building blocks vetted by the user-level
 
 Read **before your first edit**:
 
-- `/home/jameson/Source/ai-prompts/typescript.md`
-- `/home/jameson/Source/ai-prompts/react-next.md`
+- SOP _Stack Standards → TypeScript and JavaScript_
+- SOP _Stack Standards → React and Next.js_
 
 ---
 
