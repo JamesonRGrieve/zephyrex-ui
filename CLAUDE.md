@@ -80,7 +80,7 @@ Tooling copied from the canonical `dynamic-form` template (biome, eslint, pretti
 vitest, storybook, the `scripts/*.mjs` ratchets, git-hooks via `.githooks`). Every
 metric is a one-way valve: a PR may improve it, never regress it. When a baseline
 legitimately moves, run the matching `pnpm <metric>:ratchet:update` in the **same
-commit**. `--no-verify` is forbidden without explicit authorization. Current state:
+commit**. `--no-verify` only under the batch-work rule (SOP → _Git and Commits_). Current state:
 lint 0 warnings, biome 0, tsc 0, type-coverage 100% strict, story-symmetry 0 missing.
 
 ## License
