@@ -1,23 +1,20 @@
 import { resolve } from 'node:path';
 import react from '@vitejs/plugin-react';
 import { defineConfig } from 'vitest/config';
+import { vendorAliases } from './scripts/vendor-aliases.mjs';
 
 export default defineConfig({
   plugins: [react()],
   resolve: {
-    alias: {
-      // Exact aliases (listed first, first match wins) for library-internal
-      // hooks a vendored component imports via `@/hooks/*`.
-      '@/hooks/useClickOutside': resolve(__dirname, 'src/vendor/motion-primitives/hooks/useClickOutside.tsx'),
-      '@/hooks/usePreventScroll': resolve(__dirname, 'src/vendor/motion-primitives/hooks/usePreventScroll.tsx'),
-      // Vendored components that reference shadcn primitives or a sibling
-      // component resolve to our canonical vendored copies (config-only).
-      '@/components/ui/button': resolve(__dirname, 'src/vendor/shadcn/button.tsx'),
-      '@/components/ui/scroll-area': resolve(__dirname, 'src/vendor/shadcn/scroll-area.tsx'),
-      '@/registry/magicui/tweet-card': resolve(__dirname, 'src/vendor/magicui/tweet-card.tsx'),
-      '@': resolve(__dirname, 'src'),
-      '@/zephyrex-ui': resolve(__dirname, 'src'),
-    },
+    // Vendored cross-imports resolve through the one shared map, as exact
+    // matches ahead of the general `@` prefix (see scripts/vendor-aliases.mjs).
+    alias: [
+      ...vendorAliases(__dirname).map(([specifier, file]) => ({
+        find: new RegExp(`^${specifier.replace(/[.*+?^${}()|[\]\\/]/g, '\\$&')}$`),
+        replacement: file,
+      })),
+      { find: '@', replacement: resolve(__dirname, 'src') },
+    ],
     // The linked @jgrieve/forms resolves its own React; force a single instance
     // so its hook-using components (DynamicForm) share this package's React.
     dedupe: ['react', 'react-dom', 'react/jsx-runtime'],

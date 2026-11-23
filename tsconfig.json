@@ -28,13 +28,15 @@
     "incremental": true,
     "types": ["node", "vitest/globals", "@testing-library/jest-dom"],
     "paths": {
-      "@/hooks/useClickOutside": ["./src/vendor/motion-primitives/hooks/useClickOutside"],
-      "@/hooks/usePreventScroll": ["./src/vendor/motion-primitives/hooks/usePreventScroll"],
-      "@/components/ui/button": ["./src/vendor/shadcn/button"],
-      "@/components/ui/scroll-area": ["./src/vendor/shadcn/scroll-area"],
-      "@/registry/magicui/tweet-card": ["./src/vendor/magicui/tweet-card"],
-      "@/*": ["./src/*"],
-      "@/zephyrex-ui/*": ["./src/*"]
+      "@/components/ui/*": ["./src/vendor/shadcn/*", "./src/vendor/vengeance/*"],
+      "@/registry/new-york/ui/*": ["./src/vendor/shadcn/*"],
+      "@/registry/new-york/hooks/*": ["./src/vendor/shadcn/hooks/*"],
+      "@/registry/new-york/lib/utils": ["./src/lib/utils"],
+      "@/hooks/*": ["./src/vendor/shadcn/hooks/*", "./src/vendor/motion-primitives/hooks/*", "./src/vendor/fancy/hooks/*"],
+      "@/utils/*": ["./src/vendor/fancy/utils/*"],
+      "@/registry/magicui/*": ["./src/vendor/magicui/*"],
+      "@/registry/default/ui/*": ["./src/vendor/cult-ui/*"],
+      "@/*": ["./src/*"]
     }
   },
   "include": ["src/**/*.ts", "src/**/*.tsx"],

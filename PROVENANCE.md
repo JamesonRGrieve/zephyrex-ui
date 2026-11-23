@@ -20,17 +20,17 @@ edit.
 
 ## Vendored sources
 
-| Source                              | License  | Upstream                                                                                | Components (`src/vendor/<dir>/`)                                                                                               |
-| ----------------------------------- | -------- | --------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------ |
-| **shadcn/ui** (new-york)            | MIT      | <https://github.com/shadcn-ui/ui> (registry <https://ui.shadcn.com/r/styles/new-york/>) | `shadcn/`: canonical primitives — button, card, badge, input, label, separator, switch, progress, alert, skeleton, scroll-area |
-| **Motion Primitives** (ibelick)     | MIT      | <https://github.com/ibelick/motion-primitives> (`components/core/` + `hooks/`)          | `motion-primitives/`: full core set (33 components) + internal hooks (useClickOutside, usePreventScroll)                       |
-| **Magic UI** (magicuidesign)        | MIT      | <https://github.com/magicuidesign/magicui> (`apps/www/registry/magicui/`)               | `magicui/`: full distinctive set (78); `tweet-card` + `client-tweet-card` vendored as-is (need react-tweet + network)          |
-| **Vengeance UI** (Ashutoshx7)       | MIT      | <https://github.com/Ashutoshx7/VengenceUI> (`src/components/ui/`)                       | `vengeance/`: candy-button, flip-text, glow-border-card                                                                        |
-| **Watermelon UI** (WatermelonCorp)  | MIT      | <https://github.com/WatermelonCorp/watermelon-platform> (`src/components/ui/`)          | `watermelon/`: progressive-blur, resilient-image, kbd                                                                          |
-| **Aceternity UI** (Manu Arora)      | MIT      | <https://ui.aceternity.com/components> (registry `ui.aceternity.com/registry/`)         | `aceternity/`: spotlight, background-gradient, text-generate-effect                                                            |
-| **Cult UI** (nolly-studio)          | MIT      | <https://github.com/nolly-studio/cult-ui> (`apps/www/registry/default/ui/`)             | `cult-ui/`: bg-animate-button, texture-button, gradient-heading                                                                |
-| **Fancy** (danielpetho)             | MIT      | <https://github.com/danielpetho/fancy> (`src/fancy/components/text/`)                   | `fancy/`: breathing-text, typewriter, scramble-in                                                                              |
-| **dynamic-form** (`@jgrieve/forms`) | AGPL-3.0 | <https://github.com/JamesonRGrieve/dynamic-form>                                        | `forms/`: linked dependency, re-exported                                                                                       |
+| Source                              | License  | Upstream                                                                                | Components (`src/vendor/<dir>/`)                                                                                                                                               |
+| ----------------------------------- | -------- | --------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| **shadcn/ui** (new-york)            | MIT      | <https://github.com/shadcn-ui/ui> (registry <https://ui.shadcn.com/r/styles/new-york/>) | `shadcn/`: every `registry:ui` item the new-york style serves (54), plus its `hooks/use-mobile` and `hooks/use-toast`. Items only published for the v4 styles are not vendored |
+| **Motion Primitives** (ibelick)     | MIT      | <https://github.com/ibelick/motion-primitives> (`components/core/` + `hooks/`)          | `motion-primitives/`: full core set (33 components) + internal hooks (useClickOutside, usePreventScroll)                                                                       |
+| **Magic UI** (magicuidesign)        | MIT      | <https://github.com/magicuidesign/magicui> (`apps/www/registry/magicui/`)               | `magicui/`: full distinctive set (78); `tweet-card` + `client-tweet-card` vendored as-is (need react-tweet + network)                                                          |
+| **Vengeance UI** (Ashutoshx7)       | MIT      | <https://github.com/Ashutoshx7/VengenceUI> (`src/components/ui/`)                       | `vengeance/`: candy-button, flip-text, glow-border-card                                                                                                                        |
+| **Watermelon UI** (WatermelonCorp)  | MIT      | <https://github.com/WatermelonCorp/watermelon-platform> (`src/components/ui/`)          | `watermelon/`: progressive-blur, resilient-image, kbd                                                                                                                          |
+| **Aceternity UI** (Manu Arora)      | MIT      | <https://ui.aceternity.com/components> (registry `ui.aceternity.com/registry/`)         | `aceternity/`: spotlight, background-gradient, text-generate-effect                                                                                                            |
+| **Cult UI** (nolly-studio)          | MIT      | <https://github.com/nolly-studio/cult-ui> (`apps/www/registry/default/ui/`)             | `cult-ui/`: bg-animate-button, texture-button, gradient-heading                                                                                                                |
+| **Fancy** (danielpetho)             | MIT      | <https://github.com/danielpetho/fancy> (`src/fancy/components/text/`)                   | `fancy/`: breathing-text, typewriter, scramble-in                                                                                                                              |
+| **dynamic-form** (`@jgrieve/forms`) | AGPL-3.0 | <https://github.com/JamesonRGrieve/dynamic-form>                                        | `forms/`: linked dependency, re-exported                                                                                                                                       |
 
 More permissive/copyleft libraries are added the same way. Excluded on purpose
 (paid / noncommercial / source-available, non-OSI): GSAP, React Bits, OriginKit,
@@ -44,7 +44,7 @@ byte for byte; the rest already matched.
 
 | Source            | Upstream commit / registry   | Refreshed files                                                                                                                                                                                                                                                 |
 | ----------------- | ---------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| shadcn/ui         | registry `styles/new-york`   | none (all match, modulo the registry's missing trailing newline)                                                                                                                                                                                                |
+| shadcn/ui         | registry `styles/new-york`   | none changed (registry content lacks a trailing newline); the other 43 new-york items newly vendored                                                                                                                                                            |
 | Motion Primitives | `120f64f` (2026-09-28)       | none (all match)                                                                                                                                                                                                                                                |
 | Magic UI          | `b0b2e49` (2026-11-17)       | animated-circular-progress-bar, client-tweet-card, code-comparison, cool-mode, dia-text-reveal, dot-pattern, dotted-map, file-tree, icon-cloud, magic-card, particles, pixel-image, ripple-button, smooth-cursor, tweet-card, typing-animation, warp-background |
 | Vengeance UI      | `238ed97` (2026-11-23)       | candy-button                                                                                                                                                                                                                                                    |
@@ -55,3 +55,17 @@ byte for byte; the rest already matched.
 
 Upstream targets, which the vendor build depends on: Magic UI pins `cobe ^0.6.4`
 and React 19; Motion Primitives still targets `motion ^11` and React 18.
+
+## Cross-imports
+
+Vendored files keep their upstream import specifiers (`@/components/ui/button`,
+`@/registry/new-york/ui/dialog`, `@/hooks/use-mobile`, …). They resolve through
+one map, `scripts/vendor-aliases.mjs`, which lists each specifier prefix with
+the vendor folders that satisfy it, in priority order. Vitest and Storybook
+build their exact aliases from it, and `tsconfig.json` `paths` mirrors the same
+prefixes as ordered fallbacks. When vendoring a file that imports a new prefix,
+add the prefix there and to `tsconfig.json` in the same commit.
+
+Dependencies pinned to the major version an upstream copy targets, not npm's
+latest: `cobe ^0.6` (Magic UI globe), `react-resizable-panels ^2` (shadcn
+new-york resizable uses the v2 `PanelGroup` API).
