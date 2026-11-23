@@ -35,3 +35,23 @@ edit.
 More permissive/copyleft libraries are added the same way. Excluded on purpose
 (paid / noncommercial / source-available, non-OSI): GSAP, React Bits, OriginKit,
 Skiper UI, HorizonX, Animmaster Lib.
+
+## Fetch record
+
+Each source was last compared with, and refreshed from, its upstream on
+**2026-11-23**. Files that differed were replaced with the upstream copy
+byte for byte; the rest already matched.
+
+| Source            | Upstream commit / registry   | Refreshed files                                                                                                                                                                                                                                                 |
+| ----------------- | ---------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| shadcn/ui         | registry `styles/new-york`   | none (all match, modulo the registry's missing trailing newline)                                                                                                                                                                                                |
+| Motion Primitives | `120f64f` (2026-09-28)       | none (all match)                                                                                                                                                                                                                                                |
+| Magic UI          | `b0b2e49` (2026-11-17)       | animated-circular-progress-bar, client-tweet-card, code-comparison, cool-mode, dia-text-reveal, dot-pattern, dotted-map, file-tree, icon-cloud, magic-card, particles, pixel-image, ripple-button, smooth-cursor, tweet-card, typing-animation, warp-background |
+| Vengeance UI      | `238ed97` (2026-11-23)       | candy-button                                                                                                                                                                                                                                                    |
+| Watermelon UI     | `78338a9` (2026-11-23)       | none (all match)                                                                                                                                                                                                                                                |
+| Aceternity UI     | registry `ui.aceternity.com` | none (all match, modulo trailing newline)                                                                                                                                                                                                                       |
+| Cult UI           | `d71b142` (2026-10-28)       | bg-animate-button, gradient-heading, texture-button                                                                                                                                                                                                             |
+| Fancy             | `adde0de` (2026-11-22)       | none (all match)                                                                                                                                                                                                                                                |
+
+Upstream targets, which the vendor build depends on: Magic UI pins `cobe ^0.6.4`
+and React 19; Motion Primitives still targets `motion ^11` and React 18.

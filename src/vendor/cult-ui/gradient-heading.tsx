@@ -5,13 +5,13 @@ import { cva, type VariantProps } from "class-variance-authority"
 import { cn } from "@/lib/utils"
 
 const headingVariants = cva(
-  "tracking-tight pb-3 bg-clip-text text-transparent",
+  "bg-clip-text pb-3 tracking-tight text-transparent",
   {
     variants: {
       variant: {
         default:
           "bg-gradient-to-t from-neutral-700 to-neutral-800 dark:from-stone-200 dark:to-neutral-200",
-        pink: "bg-gradient-to-t from-accent to-accent/90 dark:from-stone-200 dark:to-neutral-200",
+        pink: "from-accent to-accent/90 bg-gradient-to-t dark:from-stone-200 dark:to-neutral-200",
         light: "bg-gradient-to-t from-neutral-200 to-neutral-300",
         secondary:
           "bg-gradient-to-t from-neutral-500 to-neutral-600 dark:from-stone-200 dark:to-neutral-200",
@@ -24,7 +24,7 @@ const headingVariants = cva(
         md: "text-2xl sm:text-3xl lg:text-4xl",
         lg: "text-3xl sm:text-4xl lg:text-5xl",
         xl: "text-4xl sm:text-5xl lg:text-6xl",
-        xll: "text-4xl sm:text-6xl lg:text-[5.4rem]  lg:leading-[0.5rem] ",
+        xll: "text-4xl sm:text-6xl lg:text-[5.4rem] lg:leading-[0.5rem]",
         xxl: "text-5xl sm:text-6xl lg:text-[6rem]",
         xxxl: "text-5xl sm:text-6xl lg:text-[8rem]",
       },
