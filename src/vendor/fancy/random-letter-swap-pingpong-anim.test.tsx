@@ -11,7 +11,7 @@ describe('Fancy/RandomLetterSwapPingPong (vendored, unmodified)', () => {
     expect(hidden.length).toBeGreaterThanOrEqual(5);
   });
 
-  it('survives hover and forwards clicks', () => {
+  it('survives hover and forwards clicks', async () => {
     const onClick = vi.fn();
     const { container } = render(<RandomLetterSwapPingPong label='hi' onClick={onClick} />);
     const root = container.firstElementChild as HTMLElement;
@@ -22,6 +22,9 @@ describe('Fancy/RandomLetterSwapPingPong (vendored, unmodified)', () => {
     }).not.toThrow();
     fireEvent.click(root);
     expect(onClick).toHaveBeenCalledOnce();
+    // The hover handler is debounced with a trailing call (100 ms) that upstream
+    // never cancels on unmount; stay mounted until it has run.
+    await new Promise((resolve) => setTimeout(resolve, 150));
   });
 
   it('merges a className onto the root', () => {

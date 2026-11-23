@@ -1,16 +1,15 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 import { render, screen } from '@testing-library/react';
 
-import { afterAll, beforeAll, describe, expect, it, vi } from 'vitest';
+import {afterAll, beforeAll, describe, expect, it} from 'vitest';
+import { restoreStubs, stubCanvas } from '../../../tests/vendor-stubs';
 import { WavyBackground } from './wavy-background';
 
-// happy-dom has no 2D canvas; stub the canvas boundary (rendering is checked in Storybook).
 beforeAll(() => {
-  const context = new Proxy({}, { get: () => vi.fn(), set: () => true });
-  vi.spyOn(HTMLCanvasElement.prototype, 'getContext').mockImplementation(() => context as CanvasRenderingContext2D);
+  stubCanvas();
 });
 afterAll(() => {
-  vi.restoreAllMocks();
+  restoreStubs();
 });
 
 describe('Aceternity/WavyBackground (vendored, unmodified)', () => {

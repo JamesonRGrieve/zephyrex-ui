@@ -1,17 +1,15 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 import { act, render, screen } from '@testing-library/react';
 import { createRef } from 'react';
-import { afterAll, beforeAll, describe, expect, it, vi } from 'vitest';
+import {afterAll, beforeAll, describe, expect, it} from 'vitest';
+import { restoreStubs, stubCanvas } from '../../../tests/vendor-stubs';
 import Gravity, { type GravityRef, MatterBody } from './cursor-attractor-and-gravity';
 
-// happy-dom has no 2D canvas; Matter.js's renderer only needs a context it can
-// call and assign to. Stub the canvas boundary, as for the WebGL components.
 beforeAll(() => {
-  const context = new Proxy({}, { get: () => vi.fn(), set: () => true });
-  vi.spyOn(HTMLCanvasElement.prototype, 'getContext').mockImplementation(() => context as CanvasRenderingContext2D);
+  stubCanvas();
 });
 afterAll(() => {
-  vi.restoreAllMocks();
+  restoreStubs();
 });
 
 describe('Fancy/CursorAttractorGravity (vendored, unmodified)', () => {
