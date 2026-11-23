@@ -1,0 +1,31 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
+import { fireEvent, render, screen } from '@testing-library/react';
+import { describe, expect, it, vi } from 'vitest';
+import VariableFontHoverByLetter from './variable-font-hover-by-letter';
+
+describe('Fancy/VariableFontHoverByLetter (vendored, unmodified)', () => {
+  it('keeps the full label for screen readers and hides the letters', () => {
+    const { container } = render(<VariableFontHoverByLetter label='hello' fromFontVariationSettings="'wght' 400" toFontVariationSettings="'wght' 900" />);
+    expect(screen.getByText('hello')).toHaveClass('sr-only');
+    const hidden = container.querySelectorAll('[aria-hidden="true"]');
+    expect(hidden.length).toBeGreaterThanOrEqual(5);
+  });
+
+  it('survives hover and forwards clicks', () => {
+    const onClick = vi.fn();
+    const { container } = render(<VariableFontHoverByLetter label='hi' fromFontVariationSettings="'wght' 400" toFontVariationSettings="'wght' 900" onClick={onClick} />);
+    const root = container.firstElementChild as HTMLElement;
+    expect(() => {
+      fireEvent.mouseEnter(root);
+      fireEvent.pointerEnter(root);
+      fireEvent.mouseLeave(root);
+    }).not.toThrow();
+    fireEvent.click(root);
+    expect(onClick).toHaveBeenCalledOnce();
+  });
+
+  it('merges a className onto the root', () => {
+    const { container } = render(<VariableFontHoverByLetter label='x' className='fancy-x' fromFontVariationSettings="'wght' 400" toFontVariationSettings="'wght' 900" />);
+    expect(container.firstElementChild?.className).toContain('fancy-x');
+  });
+});
