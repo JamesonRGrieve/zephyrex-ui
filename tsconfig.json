@@ -28,11 +28,12 @@
     "incremental": true,
     "types": ["node", "vitest/globals", "@testing-library/jest-dom"],
     "paths": {
-      "@/components/ui/*": ["./src/vendor/shadcn/*", "./src/vendor/vengeance/*"],
+      "@/components/ui/*": ["./src/vendor/shadcn/*", "./src/vendor/vengeance/*", "./src/vendor/aceternity/*"],
       "@/registry/new-york/ui/*": ["./src/vendor/shadcn/*"],
       "@/registry/new-york/hooks/*": ["./src/vendor/shadcn/hooks/*"],
       "@/registry/new-york/lib/utils": ["./src/lib/utils"],
       "@/hooks/*": ["./src/vendor/shadcn/hooks/*", "./src/vendor/motion-primitives/hooks/*", "./src/vendor/fancy/hooks/*"],
+      "@/utils/cn": ["./src/lib/utils"],
       "@/utils/*": ["./src/vendor/fancy/utils/*"],
       "@/registry/magicui/*": ["./src/vendor/magicui/*"],
       "@/registry/default/ui/*": ["./src/vendor/cult-ui/*"],

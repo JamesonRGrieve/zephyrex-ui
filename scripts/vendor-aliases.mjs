@@ -12,7 +12,7 @@ import { existsSync, readdirSync } from 'node:fs';
 import path from 'node:path';
 
 export const VENDOR_ALIAS_PREFIXES = [
-  ['@/components/ui/', ['src/vendor/shadcn', 'src/vendor/vengeance']],
+  ['@/components/ui/', ['src/vendor/shadcn', 'src/vendor/vengeance', 'src/vendor/aceternity']],
   ['@/registry/new-york/ui/', ['src/vendor/shadcn']],
   ['@/registry/new-york/hooks/', ['src/vendor/shadcn/hooks']],
   ['@/hooks/', ['src/vendor/shadcn/hooks', 'src/vendor/motion-primitives/hooks', 'src/vendor/fancy/hooks']],
@@ -22,7 +22,10 @@ export const VENDOR_ALIAS_PREFIXES = [
 ];
 
 // Single-file aliases that are not a prefix match.
-export const VENDOR_ALIAS_FILES = [['@/registry/new-york/lib/utils', 'src/lib/utils.ts']];
+export const VENDOR_ALIAS_FILES = [
+  ['@/registry/new-york/lib/utils', 'src/lib/utils.ts'],
+  ['@/utils/cn', 'src/lib/utils.ts'],
+];
 
 const SOURCE = /\.(tsx?)$/;
 const NOT_SOURCE = /\.(stories|test|fixture)\.tsx?$|\.d\.ts$/;
