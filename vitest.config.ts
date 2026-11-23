@@ -28,6 +28,9 @@ export default defineConfig({
     environment: 'happy-dom',
     globals: true,
     setupFiles: ['./tests/setup.ts'],
+    // react-tweet imports CSS modules from its dist; inline it so Vite
+    // transforms those imports instead of Node failing on `.css`.
+    server: { deps: { inline: ['react-tweet'] } },
     coverage: {
       provider: 'v8',
       reporter: ['text', 'html'],
