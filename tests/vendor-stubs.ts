@@ -1,27 +1,66 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 // Browser boundaries happy-dom does not implement, stubbed for the vendored
 // components' behaviour tests. Real rendering is validated in Storybook.
-import { vi } from 'vitest';
+import { type Mock, vi } from 'vitest';
 
-/** A context that accepts any call or assignment (2D canvas or WebGL). */
-const permissiveContext = (): object =>
-  new Proxy(
-    {},
-    {
-      get: (_target, key) => {
-        if (key === 'canvas') {
-          return document.createElement('canvas');
-        }
-        return vi.fn(() => ({ data: new Uint8ClampedArray(4), width: 1, height: 1 }));
-      },
-      set: () => true,
+/** What any context method returns: enough to pass for ImageData, TextMetrics or a CanvasGradient. */
+const imageDataLike = () => ({ data: new Uint8ClampedArray(4), width: 1, height: 1, addColorStop: () => undefined });
+
+/**
+ * A context that accepts any call or assignment (2D canvas or WebGL). Methods are plain
+ * functions, so render loops do not pile up call records; only the methods named in
+ * `watch` are stable mocks that tests can inspect or re-implement.
+ */
+const permissiveContext = (watch: readonly string[]): Record<string, Mock> => {
+  const watched = new Map(watch.map((name) => [name, vi.fn(imageDataLike)]));
+  return new Proxy({} as Record<string, Mock>, {
+    get: (_target, key) => {
+      if (key === 'canvas') {
+        return document.createElement('canvas');
+      }
+      return (typeof key === 'string' && watched.get(key)) || imageDataLike;
     },
-  );
+    set: () => true,
+  });
+};
 
-/** Give every canvas a permissive 2D and WebGL context. */
-export function stubCanvas(): void {
+/** Give every canvas one shared permissive 2D and WebGL context; returns it so tests can watch the named methods. */
+export function stubCanvas(watch: readonly string[] = []): Record<string, Mock> {
+  const context = permissiveContext(watch);
   vi.spyOn(HTMLCanvasElement.prototype, 'getContext').mockImplementation(
-    () => permissiveContext() as CanvasRenderingContext2D,
+    () => context as unknown as CanvasRenderingContext2D,
+  );
+  return context;
+}
+
+/** Make every `new Image()` load (or fail) as soon as its src is set, with the given natural size. */
+export function stubImageLoad(outcome: 'load' | 'error', size = 8): void {
+  vi.stubGlobal(
+    'Image',
+    class {
+      onload: (() => void) | null = null;
+      onerror: (() => void) | null = null;
+      crossOrigin = '';
+      width = size;
+      height = size;
+      naturalWidth = size;
+      naturalHeight = size;
+      complete = false;
+      private source = '';
+      get src(): string {
+        return this.source;
+      }
+      set src(value: string) {
+        this.source = value;
+        setTimeout(() => {
+          this.complete = true;
+          (outcome === 'load' ? this.onload : this.onerror)?.();
+        }, 0);
+      }
+      decode(): Promise<void> {
+        return outcome === 'load' ? Promise.resolve() : Promise.reject(new Error('decode failed'));
+      }
+    },
   );
 }
 
@@ -48,6 +87,26 @@ export function stubIntersectionObserver(): void {
       takeRecords(): IntersectionObserverEntry[] {
         return [];
       }
+    },
+  );
+}
+
+/** Report every observed element at the given size, as a laid-out page would. */
+export function stubResizeObserver(width: number, height: number): void {
+  vi.stubGlobal(
+    'ResizeObserver',
+    class {
+      private readonly callback: ResizeObserverCallback;
+      constructor(callback: ResizeObserverCallback) {
+        this.callback = callback;
+      }
+      observe(target: Element): void {
+        setTimeout(() => {
+          this.callback([{ target, contentRect: { width, height } } as ResizeObserverEntry], this as never);
+        }, 0);
+      }
+      unobserve(): void {}
+      disconnect(): void {}
     },
   );
 }
