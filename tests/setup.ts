@@ -19,3 +19,14 @@ if (HappyDomEventTarget !== EventTarget) {
     value: (value: unknown): boolean => isNodeEventTarget(value) || value instanceof HappyDomEventTarget,
   });
 }
+
+// The Web Animations spec marks an animation's `finished` promise as handled
+// before cancel() rejects it with an AbortError, so browsers never report it.
+// happy-dom rejects it unhandled, which Vitest reports as an error whenever a
+// component stops a WAAPI animation it started (Motion does on unmount and on
+// value changes, even with skipAnimations). Mark it handled, as a browser does.
+const cancelAnimation = Animation.prototype.cancel;
+Animation.prototype.cancel = function cancel(this: Animation): void {
+  this.finished.catch(() => undefined);
+  cancelAnimation.call(this);
+};

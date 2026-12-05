@@ -111,10 +111,28 @@ export function stubResizeObserver(width: number, height: number): void {
   );
 }
 
-/** Run rAF callbacks with a performance.now() timestamp, as browsers do. */
+/** Frames queued by stubAnimationFrame and not yet run; restoreStubs drops them. */
+const pendingFrames = new Set<number>();
+
+/**
+ * Run rAF callbacks with a performance.now() timestamp, as browsers do. Each frame is
+ * tracked so restoreStubs can cancel it: a render loop unmounted after the stub is
+ * restored would otherwise cancel through the real API, leaving its timeout to fire
+ * after the test environment is torn down ("requestAnimationFrame is not defined").
+ */
 export function stubAnimationFrame(): void {
-  vi.spyOn(window, 'requestAnimationFrame').mockImplementation((cb) => window.setTimeout(() => cb(performance.now()), 16));
-  vi.spyOn(window, 'cancelAnimationFrame').mockImplementation((id) => window.clearTimeout(id));
+  vi.spyOn(window, 'requestAnimationFrame').mockImplementation((cb) => {
+    const id = window.setTimeout(() => {
+      pendingFrames.delete(id);
+      cb(performance.now());
+    }, 16);
+    pendingFrames.add(id);
+    return id;
+  });
+  vi.spyOn(window, 'cancelAnimationFrame').mockImplementation((id) => {
+    pendingFrames.delete(id);
+    window.clearTimeout(id);
+  });
 }
 
 /** A camera that never grants a stream (the component's denied path). */
@@ -127,6 +145,10 @@ export function stubDeniedCamera(): void {
 
 /** Undo every stub above. */
 export function restoreStubs(): void {
+  for (const id of pendingFrames) {
+    window.clearTimeout(id);
+  }
+  pendingFrames.clear();
   vi.unstubAllGlobals();
   vi.restoreAllMocks();
 }
