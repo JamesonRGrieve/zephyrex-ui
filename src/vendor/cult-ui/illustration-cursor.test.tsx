@@ -1,14 +1,14 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 import { act, render, screen, waitFor } from '@testing-library/react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { stubAnimationFrame } from '../../../tests/vendor-stubs';
+import { restoreStubs, stubAnimationFrame } from '../../../tests/vendor-stubs';
 import { Cursor, CursorDemo, CursorSvg } from './illustration-cursor';
 
 describe('Cult UI/IllustrationCursor (vendored, unmodified)', () => {
   afterEach(() => {
     vi.useRealTimers();
     vi.unstubAllGlobals();
-    vi.restoreAllMocks();
+    restoreStubs();
   });
 
   it('labels a visible cursor and floats it on animation frames', async () => {
