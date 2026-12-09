@@ -1,0 +1,16 @@
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "rootDir": "./src",
+    "incremental": false,
+    "types": ["node"]
+  },
+  "include": ["src/vendor/**/*.ts", "src/vendor/**/*.tsx", "src/lib/utils.ts", "types/**/*.d.ts"],
+  "exclude": [
+    "node_modules",
+    "dist",
+    "src/vendor/**/*.stories.tsx",
+    "src/vendor/**/*.test.tsx",
+    "src/vendor/**/*.fixture.ts"
+  ]
+}
