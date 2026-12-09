@@ -6,7 +6,8 @@ import WorldMap from './world-map';
 const route = { start: { lat: 0, lng: 0 }, end: { lat: 45, lng: 90 } };
 
 describe('Aceternity/WorldMap (vendored, unmodified)', () => {
-  it('renders the dotted map as an inline SVG image', () => {
+  // Building the dotted map takes longer than the default 5 s on a shared runner lane.
+  it('renders the dotted map as an inline SVG image', { timeout: 30_000 }, () => {
     render(<WorldMap />);
     const map = screen.getByAltText('world map');
     expect(map.getAttribute('src')).toMatch(/^data:image\/svg\+xml;utf8,/);

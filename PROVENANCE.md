@@ -28,7 +28,7 @@ edit.
 | **Vengeance UI** (Ashutoshx7)       | MIT      | <https://github.com/Ashutoshx7/VengenceUI> (`src/components/ui/`)                            | `vengeance/`: candy-button, flip-text, glow-border-card                                                                                                                                   |
 | **Watermelon UI** (WatermelonCorp)  | MIT      | <https://github.com/WatermelonCorp/watermelon-platform> (`src/components/ui/`)               | `watermelon/`: progressive-blur, resilient-image, kbd                                                                                                                                     |
 | **Aceternity UI** (Manu Arora)      | MIT      | <https://ui.aceternity.com/components> (registry `ui.aceternity.com/registry/`)              | `aceternity/`: every free (MIT) component the registry serves (111), including the canvas, WebGL and Three.js effects; Pro-tier blocks are not vendored                                   |
-| **Cult UI** (nolly-studio)          | MIT      | <https://github.com/nolly-studio/cult-ui> (`apps/www/registry/default/ui/`)                  | `cult-ui/`: 60 of the registry's components so far (in progress: those needing no new dependency first)                                                                                   |
+| **Cult UI** (nolly-studio)          | MIT      | <https://github.com/nolly-studio/cult-ui> (`apps/www/registry/default/ui/`)                  | `cult-ui/`: 78 of the registry's components so far (in progress: those needing no new dependency first)                                                                                   |
 | **Fancy** (danielpetho)             | MIT      | <https://github.com/danielpetho/fancy> (`src/fancy/components/`, `src/hooks/`, `src/utils/`) | `fancy/`: every component (45: text, blocks, physics, image, filter, background, carousel), flattened by file name, plus the hooks and utils they import (`fancy/hooks/`, `fancy/utils/`) |
 | **dynamic-form** (`@jgrieve/forms`) | AGPL-3.0 | <https://github.com/JamesonRGrieve/dynamic-form>                                             | `forms/`: linked dependency, re-exported                                                                                                                                                  |
 
@@ -50,12 +50,22 @@ byte for byte; the rest already matched.
 | Vengeance UI      | `238ed97` (2026-11-23)       | candy-button                                                                                                                                                                                                                                                    |
 | Watermelon UI     | `78338a9` (2026-11-23)       | none (all match)                                                                                                                                                                                                                                                |
 | Aceternity UI     | registry `ui.aceternity.com` | none changed (all match, modulo trailing newline); the other 108 free components newly vendored                                                                                                                                                                 |
-| Cult UI           | `d71b142` (2026-10-28)       | bg-animate-button, gradient-heading, texture-button; 57 more newly vendored on 2026-12-05                                                                                                                                                                       |
+| Cult UI           | `d71b142` (2026-10-28)       | bg-animate-button, gradient-heading, texture-button; 57 more newly vendored on 2026-12-05; 18 more on 2026-12-09                                                                                                                                                |
 | Fancy             | `adde0de` (2026-11-22)       | none changed; 42 components + 5 hooks + 2 utils newly vendored                                                                                                                                                                                                  |
 
 Known upstream quirk, left as is: Aceternity `canvas-text` builds its default
 `colors` array on every render, so its colour effect re-runs forever unless the
 caller passes a stable array. Its stories and tests always pass one.
+
+Known upstream quirks in Cult UI, left as is: `lightboard`'s `font="7segment"`
+throws on render, because that font has no letter `A` and the layout measures
+glyph height from it. `distorted-glass` and `halo-toast` ship Next's styled-jsx
+`<style jsx>` blocks, which plain React renders as ordinary stylesheets (with a
+console warning). `morph-surface`'s `renderTrigger` gets an `onClick` that
+toggles, while the surface also opens on any click inside it, so a custom
+trigger must stop propagation or the two toggles cancel out. `expandable` and
+`expandable-card` are byte-identical upstream; both are vendored and share one
+test spec (`tests/expandable-spec.tsx`).
 
 Upstream targets, which the vendor build depends on: Magic UI pins `cobe ^0.6.4`
 and React 19; Motion Primitives still targets `motion ^11` and React 18.
