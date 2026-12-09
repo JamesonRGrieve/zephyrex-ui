@@ -47,7 +47,8 @@ describe('Cult UI/AppleIPhone17Pro (vendored, unmodified)', () => {
   it('expands the island into the now-playing card on a tap, and back', async () => {
     const { container } = render(<IPhone17ProMax />);
     const island = islandOf(container);
-    expect(island.style.width).toBe('110px');
+    // Motion writes the island's animate size on the next frame, not during the first render.
+    await waitFor(() => expect(island.style.width).toBe('110px'));
     fireEvent.click(island);
     expect(await screen.findByText('Let You Go', {}, { timeout: 3000 })).toBeInTheDocument();
     expect(screen.getByText('RY X')).toBeInTheDocument();

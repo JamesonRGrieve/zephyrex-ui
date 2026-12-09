@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
-import { fireEvent, render, screen, waitFor } from '@testing-library/react';
+import { createEvent, fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import {
   DropzoneFileTypeGlyph,
@@ -17,6 +17,13 @@ const zone = () => document.querySelector('label[for]') as HTMLElement;
 const input = (container: HTMLElement) => container.querySelector('input[type="file"]') as HTMLInputElement;
 const surface = (container: HTMLElement) => container.querySelector('.rounded-\\[15px\\]') as HTMLElement;
 const pick = (container: HTMLElement, ...files: File[]) => fireEvent.change(input(container), { target: { files } });
+// testing-library copies `dataTransfer` onto a fresh DataTransfer as read-only own properties, so pass only `files`
+// and read `dropEffect` back from the event's own DataTransfer, whose field the handler can still write.
+const dragOverEffect = (target: HTMLElement, files: File[]) => {
+  const event = createEvent.dragOver(target, { dataTransfer: { files } });
+  fireEvent(target, event);
+  return (event as DragEvent).dataTransfer?.dropEffect;
+};
 
 describe('Cult UI/HaloDropzone (vendored, unmodified)', () => {
   beforeEach(() => {
@@ -81,13 +88,12 @@ describe('Cult UI/HaloDropzone (vendored, unmodified)', () => {
     expect(surface(container)).toHaveClass('shadow-md');
     fireEvent.dragLeave(label);
     expect(surface(container)).not.toHaveClass('shadow-md');
-    const dataTransfer = { dropEffect: 'none', files: [fileOf('a.csv', 'text/csv')] };
-    fireEvent.dragOver(label, { dataTransfer });
-    expect(dataTransfer.dropEffect).toBe('copy');
+    const files = [fileOf('a.csv', 'text/csv')];
+    expect(dragOverEffect(label, files)).toBe('copy');
     fireEvent.dragEnter(label);
-    fireEvent.drop(label, { dataTransfer });
+    fireEvent.drop(label, { dataTransfer: { files } });
     expect(surface(container)).not.toHaveClass('shadow-md');
-    expect(onFiles).toHaveBeenCalledWith(dataTransfer.files);
+    expect(onFiles).toHaveBeenCalledWith(files);
   });
 
   it('opens the file picker from Enter or Space', () => {
@@ -108,12 +114,11 @@ describe('Cult UI/HaloDropzone (vendored, unmodified)', () => {
     expect(label).toHaveAttribute('tabindex', '-1');
     expect(label).toHaveClass('pointer-events-none', 'opacity-60');
     expect(input(container)).toBeDisabled();
-    const dataTransfer = { dropEffect: 'none', files: [fileOf('a.txt')] };
+    const files = [fileOf('a.txt')];
     fireEvent.dragEnter(label);
     expect(surface(container)).not.toHaveClass('shadow-md');
-    fireEvent.dragOver(label, { dataTransfer });
-    expect(dataTransfer.dropEffect).toBe('none');
-    fireEvent.drop(label, { dataTransfer });
+    expect(dragOverEffect(label, files)).toBe('none');
+    fireEvent.drop(label, { dataTransfer: { files } });
     fireEvent.keyDown(label, { key: 'Enter' });
     pick(container, fileOf('b.txt'));
     expect(onFiles).not.toHaveBeenCalled();

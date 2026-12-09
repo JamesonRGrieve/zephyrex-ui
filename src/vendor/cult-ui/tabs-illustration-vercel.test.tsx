@@ -33,7 +33,8 @@ describe('Cult UI/TabsIllustrationVercel (vendored, unmodified)', () => {
     expect(isActive('Text')).toBe(true);
     expect(isActive('Image')).toBe(false);
     expect(screen.getByText(/Access the latest from every major model lab/).parentElement).toHaveStyle({ maxHeight: '120px' });
-    expect(screen.getByText(/Generate and edit with best-in-class/).parentElement).toHaveStyle({ maxHeight: '0px' });
+    // React writes a numeric 0 as the bare string "0", so compare the length, not the text.
+    expect(Number.parseFloat((screen.getByText(/Generate and edit with best-in-class/).parentElement as HTMLElement).style.maxHeight)).toBe(0);
     expect(container.querySelector('[data-generate-anything]')).not.toBeNull();
   });
 
