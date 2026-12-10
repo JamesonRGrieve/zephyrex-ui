@@ -62,7 +62,8 @@ describe('Cult UI/HaloDropzone (vendored, unmodified)', () => {
     expect(thumbs[0]?.querySelector('img')).toHaveAttribute('src', 'blob:preview-1');
     expect(thumbs[1]?.querySelector('svg')).toHaveAttribute('viewBox', '0 0 75.32 92.604');
     await waitFor(() => expect(zone()).toHaveAttribute('aria-label', 'Drop files here or browse'));
-    expect(URL.revokeObjectURL).toHaveBeenCalledWith('blob:preview-1');
+    // The preview URL is revoked in a passive-effect cleanup, which can land after the render that resets the label.
+    await waitFor(() => expect(URL.revokeObjectURL).toHaveBeenCalledWith('blob:preview-1'));
   });
 
   it('names a single file in its label and keeps success until the next pick when the delay is 0', async () => {
