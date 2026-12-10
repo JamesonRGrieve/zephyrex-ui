@@ -246,6 +246,8 @@
     "vitest": "^4.1.6"
   },
   "pnpm": {
-    "overrides": {}
+    "overrides": {
+      "fast-uri": "^3.1.9"
+    }
   }
 }
