@@ -61,6 +61,7 @@
     "test:storybook": "sh ./scripts/run-storybook-playwright-tests.sh",
     "compile": "tsc -p tsconfig.compile.json && cp src/app/globals.css dist/styles.css",
     "compile:vendor": "tsc -p tsconfig.vendor.json && tsc-alias -p tsconfig.vendor.json",
+    "exports:check": "node scripts/exports-check.mjs",
     "prepare": "git config core.hooksPath .githooks 2>/dev/null || true",
     "precommit": "pnpm compile && pnpm check",
     "dev": "pnpm storybook",
@@ -102,6 +103,38 @@
       "default": "./dist/index.js"
     },
     "./styles.css": "./dist/styles.css",
+    "./aceternity/*": {
+      "types": "./dist/vendor/aceternity/*.d.ts",
+      "default": "./dist/vendor/aceternity/*.js"
+    },
+    "./cult-ui/*": {
+      "types": "./dist/vendor/cult-ui/*.d.ts",
+      "default": "./dist/vendor/cult-ui/*.js"
+    },
+    "./fancy/*": {
+      "types": "./dist/vendor/fancy/*.d.ts",
+      "default": "./dist/vendor/fancy/*.js"
+    },
+    "./magicui/*": {
+      "types": "./dist/vendor/magicui/*.d.ts",
+      "default": "./dist/vendor/magicui/*.js"
+    },
+    "./motion-primitives/*": {
+      "types": "./dist/vendor/motion-primitives/*.d.ts",
+      "default": "./dist/vendor/motion-primitives/*.js"
+    },
+    "./shadcn/*": {
+      "types": "./dist/vendor/shadcn/*.d.ts",
+      "default": "./dist/vendor/shadcn/*.js"
+    },
+    "./vengeance/*": {
+      "types": "./dist/vendor/vengeance/*.d.ts",
+      "default": "./dist/vendor/vengeance/*.js"
+    },
+    "./watermelon/*": {
+      "types": "./dist/vendor/watermelon/*.d.ts",
+      "default": "./dist/vendor/watermelon/*.js"
+    },
     "./*": {
       "types": "./dist/*.d.ts",
       "default": "./dist/*.js"
