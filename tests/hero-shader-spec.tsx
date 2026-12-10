@@ -78,7 +78,12 @@ export function describeHeroShader(spec: HeroShaderSpec): void {
       expect(cta).toHaveAttribute('rel', 'noopener noreferrer');
 
       const badges = container.querySelectorAll(`[data-slot="${slot}-badge"]`);
-      expect([...badges].map((badge) => badge.textContent)).toEqual(['Next.jsv16', 'AI SDKv6']);
+      // A default badge is an icon (an svg whose <title> repeats the name), the name, then the version.
+      const badgeText = (badge: Element) => [...badge.querySelectorAll('span')].map((span) => span.textContent);
+      expect([...badges].map(badgeText)).toEqual([
+        ['Next.js', 'v16'],
+        ['AI SDK', 'v6'],
+      ]);
       for (const badge of badges) {
         expect(badge.querySelector('svg')).not.toBeNull();
       }
