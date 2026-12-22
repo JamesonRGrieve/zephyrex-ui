@@ -25,7 +25,7 @@ edit.
 | **shadcn/ui** (new-york)            | MIT      | <https://github.com/shadcn-ui/ui> (registry <https://ui.shadcn.com/r/styles/new-york/>)      | `shadcn/`: every `registry:ui` item the new-york style serves (54), plus its `hooks/use-mobile` and `hooks/use-toast`. Items only published for the v4 styles are not vendored            |
 | **Motion Primitives** (ibelick)     | MIT      | <https://github.com/ibelick/motion-primitives> (`components/core/` + `hooks/`)               | `motion-primitives/`: full core set (33 components) + internal hooks (useClickOutside, usePreventScroll)                                                                                  |
 | **Magic UI** (magicuidesign)        | MIT      | <https://github.com/magicuidesign/magicui> (`apps/www/registry/magicui/`)                    | `magicui/`: full distinctive set (78); `tweet-card` + `client-tweet-card` vendored as-is (need react-tweet + network)                                                                     |
-| **Vengeance UI** (Ashutoshx7)       | MIT      | <https://github.com/Ashutoshx7/VengenceUI> (`src/components/ui/`)                            | `vengeance/`: candy-button, flip-text, glow-border-card                                                                                                                                   |
+| **Vengeance UI** (Ashutoshx7)       | MIT      | <https://github.com/Ashutoshx7/VengenceUI> (`src/components/ui/`)                            | `vengeance/`: 16 components, listed under _Vengeance UI components_ below                                                                                                                 |
 | **Watermelon UI** (WatermelonCorp)  | MIT      | <https://github.com/WatermelonCorp/watermelon-platform> (`src/components/ui/`)               | `watermelon/`: progressive-blur, resilient-image, kbd                                                                                                                                     |
 | **Aceternity UI** (Manu Arora)      | MIT      | <https://ui.aceternity.com/components> (registry `ui.aceternity.com/registry/`)              | `aceternity/`: every free (MIT) component the registry serves (111), including the canvas, WebGL and Three.js effects; Pro-tier blocks are not vendored                                   |
 | **Cult UI** (nolly-studio)          | MIT      | <https://github.com/nolly-studio/cult-ui> (`apps/www/registry/default/ui/`)                  | `cult-ui/`: 91 of the registry's components so far (in progress: those needing no new dependency first)                                                                                   |
@@ -47,11 +47,25 @@ byte for byte; the rest already matched.
 | shadcn/ui         | registry `styles/new-york`   | none changed (registry content lacks a trailing newline); the other 43 new-york items newly vendored                                                                                                                                                            |
 | Motion Primitives | `120f64f` (2026-09-28)       | none (all match)                                                                                                                                                                                                                                                |
 | Magic UI          | `b0b2e49` (2026-11-17)       | animated-circular-progress-bar, client-tweet-card, code-comparison, cool-mode, dia-text-reveal, dot-pattern, dotted-map, file-tree, icon-cloud, magic-card, particles, pixel-image, ripple-button, smooth-cursor, tweet-card, typing-animation, warp-background |
-| Vengeance UI      | `238ed97` (2026-11-23)       | candy-button                                                                                                                                                                                                                                                    |
+| Vengeance UI      | `238ed97` (2026-11-23)       | candy-button; 13 more newly vendored on 2026-12-22 from `bef59e3`                                                                                                                                                                                               |
 | Watermelon UI     | `78338a9` (2026-11-23)       | none (all match)                                                                                                                                                                                                                                                |
 | Aceternity UI     | registry `ui.aceternity.com` | none changed (all match, modulo trailing newline); the other 108 free components newly vendored                                                                                                                                                                 |
 | Cult UI           | `d71b142` (2026-10-28)       | bg-animate-button, gradient-heading, texture-button; 57 more newly vendored on 2026-12-05; 26 more on 2026-12-09; 5 more on 2026-12-10                                                                                                                          |
 | Fancy             | `adde0de` (2026-11-22)       | none changed; 42 components + 5 hooks + 2 utils newly vendored                                                                                                                                                                                                  |
+
+Vengeance UI components: candy-button, flip-text and glow-border-card, plus 13
+vendored on 2026-12-22 that need no new dependency: animated-rays, border-beam,
+copy-button, cylinder-carousel, elastic-stack, faq-accordion, footer,
+image-reveal-list, interactive-hover-button, kinetic-text-loader, logo-slider,
+perspective-grid and pop-button.
+
+Known upstream quirks in Vengeance UI, left as is: `kinetic-text-loader`'s
+inline stylesheet `@import`s Roboto from Google Fonts at render time.
+`border-beam` ships a styled-jsx `<style jsx>` block (rendered as a plain
+stylesheet, with a console warning). `animated-rays` (`animate-aurora-bg`),
+`footer` (lighting layers, `font-serif-elegant`, `wordmark-gradient`) and
+`logo-slider` (`.logo-slider*` marquee and blur) depend on classes from
+Vengeance's own global stylesheet, which is not vendored, so they render still.
 
 Known upstream quirk, left as is: Aceternity `canvas-text` builds its default
 `colors` array on every render, so its colour effect re-runs forever unless the
