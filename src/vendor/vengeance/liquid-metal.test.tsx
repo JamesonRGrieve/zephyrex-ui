@@ -2,7 +2,7 @@
 import { fireEvent, render, screen } from '@testing-library/react';
 import { createRef } from 'react';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
-import { LiquidMetal as LiquidMetalShader } from '../../../tests/paper-shaders-mock';
+import { LiquidMetal as LiquidMetalShader } from '@paper-design/shaders-react';
 import { LiquidMetal, LiquidMetalButton } from './liquid-metal';
 
 vi.mock('@paper-design/shaders-react', () => import('../../../tests/paper-shaders-mock'));
