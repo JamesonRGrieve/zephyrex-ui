@@ -28,8 +28,11 @@ describe('Cult UI/Timer (vendored, unmodified)', () => {
     expect(screen.getByRole('timer')).toHaveClass('bg-destructive/10', 'h-8');
     expect(screen.getByRole('timer').querySelector('.animate-spin')).not.toBeNull();
     now = 3456;
-    await waitFor(() => expect(screen.getByLabelText('Timer: 03.45')).toBeInTheDocument());
-    expect(onTick).toHaveBeenLastCalledWith(3, 456);
+    // onTick fires from a passive effect after the render that shows the new time, so wait for both.
+    await waitFor(() => {
+      expect(screen.getByLabelText('Timer: 03.45')).toBeInTheDocument();
+      expect(onTick).toHaveBeenLastCalledWith(3, 456);
+    });
   });
 
   it.each([

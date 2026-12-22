@@ -10,7 +10,10 @@ vi.mock('@paper-design/shaders-react', () => import('../../../tests/paper-shader
 const shaderProps = () => vi.mocked(LiquidMetalShader).mock.lastCall?.[0] as Record<string, unknown>;
 
 describe('Vengeance UI/LiquidMetal (vendored, unmodified)', () => {
-  beforeEach(() => vi.mocked(LiquidMetalShader).mockClear());
+  beforeEach(() => {
+    // A braced body: an expression body would return the mock, which vitest then runs as teardown.
+    vi.mocked(LiquidMetalShader).mockClear();
+  });
 
   it('fills its box with the liquid-metal shader at the upstream defaults', () => {
     const { container } = render(<LiquidMetal className='extra' />);
@@ -42,7 +45,10 @@ describe('Vengeance UI/LiquidMetal (vendored, unmodified)', () => {
 });
 
 describe('Vengeance UI/LiquidMetalButton (vendored, unmodified)', () => {
-  beforeEach(() => vi.mocked(LiquidMetalShader).mockClear());
+  beforeEach(() => {
+    // A braced body: an expression body would return the mock, which vitest then runs as teardown.
+    vi.mocked(LiquidMetalShader).mockClear();
+  });
 
   it('is a clickable button with a metal border of the given width', () => {
     const onClick = vi.fn();
