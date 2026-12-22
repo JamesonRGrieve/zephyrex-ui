@@ -1,0 +1,17 @@
+{
+  "extends": "./tsconfig.vendor-tests.json",
+  "compilerOptions": {
+    "rootDir": ".",
+    "noEmit": true,
+    "types": ["node", "vitest/globals", "@testing-library/jest-dom"]
+  },
+  "include": [
+    "src/vendor/**/*.ts",
+    "src/vendor/**/*.tsx",
+    "src/lib/utils.ts",
+    "tests/**/*.ts",
+    "tests/**/*.tsx",
+    "types/**/*.d.ts"
+  ],
+  "exclude": ["node_modules", "dist", "tests/storybook/**"]
+}
