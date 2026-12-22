@@ -38,7 +38,8 @@
     "strict:ratchet:update": "node scripts/strict-ratchet.mjs --update",
     "test:typecheck:ratchet": "node scripts/test-typecheck-ratchet.mjs",
     "test:typecheck:ratchet:update": "node scripts/test-typecheck-ratchet.mjs --update",
-    "test:typecheck:vendor": "tsc -p tsconfig.vendor-tests.json",
+    "vendor:typecheck:ratchet": "node scripts/vendor-typecheck-ratchet.mjs",
+    "vendor:typecheck:ratchet:update": "node scripts/vendor-typecheck-ratchet.mjs --update",
     "important:ratchet": "node scripts/important-ratchet.mjs",
     "important:ratchet:update": "node scripts/important-ratchet.mjs --update",
     "stylelint": "stylelint \"src/**/*.{css,scss}\" --allow-empty-input",
@@ -69,7 +70,7 @@
     "storybook": "storybook dev -p 6006",
     "storybook-build": "storybook build",
     "build-storybook": "storybook build",
-    "check": "pnpm lint:ratchet && pnpm format && pnpm typecheck:ratchet && pnpm symmetry:ratchet && pnpm js-coverage:ratchet && pnpm knip:ratchet && pnpm deps:ratchet && pnpm type-coverage:ratchet && pnpm strict:ratchet && pnpm test:typecheck:ratchet && pnpm test:typecheck:vendor && pnpm important:ratchet && pnpm css:ratchet && pnpm biome:ratchet && pnpm animation:ratchet && pnpm theme:ratchet && pnpm size-limit && pnpm lockfile:validate && pnpm test"
+    "check": "pnpm lint:ratchet && pnpm format && pnpm typecheck:ratchet && pnpm symmetry:ratchet && pnpm js-coverage:ratchet && pnpm knip:ratchet && pnpm deps:ratchet && pnpm type-coverage:ratchet && pnpm strict:ratchet && pnpm test:typecheck:ratchet && pnpm vendor:typecheck:ratchet && pnpm important:ratchet && pnpm css:ratchet && pnpm biome:ratchet && pnpm animation:ratchet && pnpm theme:ratchet && pnpm size-limit && pnpm lockfile:validate && pnpm test"
   },
   "repository": {
     "type": "git",
