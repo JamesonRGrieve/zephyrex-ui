@@ -3,7 +3,7 @@
 // The books below are made up; covers come from the component's generated placeholder or a small
 // painter, so no third-party cover art is shipped. Hover a book and click (or press Enter) to open it.
 import type { Meta, StoryObj } from '@storybook/react';
-import { fn } from '@storybook/test';
+import { fn } from 'storybook/test';
 import { type BookCfg, BooksShowcase } from './books-showcase';
 
 const stripes =

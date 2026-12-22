@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 // Storybook for the vendored Cult UI PopoverForm (MIT), unmodified.
 import type { Meta, StoryObj } from '@storybook/react';
-import { expect, userEvent, within } from '@storybook/test';
+import { expect, userEvent, within } from 'storybook/test';
 import { type FormEvent, useState } from 'react';
 import { PopoverForm, PopoverFormButton, PopoverFormSeparator } from './popover-form';
 

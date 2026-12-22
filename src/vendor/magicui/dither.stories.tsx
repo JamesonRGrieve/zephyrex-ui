@@ -39,12 +39,22 @@ export const Interactive: Story = { args: { pattern: 'aurora', interactive: true
 
 export const AllPatterns: Story = {
   decorators: [(Story) => <Story />],
-  render: (args) => (
+  // Only the shared props pass on: the args type also admits the `src` and `shader` sources.
+  render: ({ colors, matrix, dotSize, intensity, speed, fps, interactive }) => (
     <div className='grid grid-cols-3 gap-4'>
       {DITHER_PATTERNS.map((pattern) => (
         <div key={pattern} className='relative h-40 overflow-hidden rounded-lg border text-violet-500'>
           <span className='absolute left-2 top-2 z-10 text-xs text-foreground'>{pattern}</span>
-          <Dither {...args} pattern={pattern} />
+          <Dither
+            pattern={pattern}
+            colors={colors}
+            matrix={matrix}
+            dotSize={dotSize}
+            intensity={intensity}
+            speed={speed}
+            fps={fps}
+            interactive={interactive}
+          />
         </div>
       ))}
     </div>

@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 // Storybook for the vendored Cult UI CosmicButton (MIT), unmodified.
 import type { Meta, StoryObj } from '@storybook/react';
-import { expect, fn, userEvent, within } from '@storybook/test';
+import { expect, fn, userEvent, within } from 'storybook/test';
 import { CosmicButton } from './cosmic-button';
 
 const meta: Meta<typeof CosmicButton> = {

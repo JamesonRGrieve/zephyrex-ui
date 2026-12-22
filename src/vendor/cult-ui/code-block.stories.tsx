@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 // Storybook for the vendored Cult UI CodeBlock (MIT), unmodified.
 import type { Meta, StoryObj } from '@storybook/react';
-import { expect, userEvent, within } from '@storybook/test';
+import { expect, userEvent, within } from 'storybook/test';
 import { CodeBlock } from './code-block';
 
 const meta: Meta<typeof CodeBlock> = {

@@ -5,7 +5,8 @@ import { describe, expect, it, vi } from 'vitest';
 import useClickOutside from './useClickOutside';
 
 const Box = ({ onOutside }: { onOutside: (event: MouseEvent | TouchEvent) => void }) => {
-  const ref = useRef<HTMLDivElement>(null);
+  // The hook takes a non-null RefObject<HTMLElement>; React swaps in the real node on mount.
+  const ref = useRef<HTMLDivElement>(document.createElement('div'));
   useClickOutside(ref, onOutside);
   return (
     <div>

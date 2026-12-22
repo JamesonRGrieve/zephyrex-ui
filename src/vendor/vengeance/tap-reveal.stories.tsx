@@ -2,7 +2,7 @@
 // Storybook for the vendored Vengeance UI TapReveal (MIT), unmodified.
 // Upstream's own note: the hidden text is still in the page source, so never use it for secrets.
 import type { Meta, StoryObj } from '@storybook/react';
-import { expect, userEvent, within } from '@storybook/test';
+import { expect, userEvent, within } from 'storybook/test';
 import { TapReveal } from './tap-reveal';
 
 const meta: Meta<typeof TapReveal> = {

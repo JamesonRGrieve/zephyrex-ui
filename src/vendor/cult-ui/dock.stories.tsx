@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 // Storybook for the vendored Cult UI Dock (MIT), unmodified.
 import type { Meta, StoryObj } from '@storybook/react';
-import { expect, userEvent, within } from '@storybook/test';
+import { expect, userEvent, within } from 'storybook/test';
 import { Dock, DockCard, DockCardInner, DockDivider } from './dock';
 
 const apps = ['https://placehold.co/96/7c3aed/fff/png', 'https://placehold.co/96/0ea5e9/fff/png', 'https://placehold.co/96/22c55e/fff/png'];

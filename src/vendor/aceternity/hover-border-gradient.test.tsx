@@ -13,8 +13,10 @@ describe('Aceternity/HoverBorderGradient (vendored, unmodified)', () => {
   });
 
   it('renders as another element', () => {
+    // Upstream types `as` without forwarding the element's own props, so `href` rides in a spread.
+    const link = { href: '/x' };
     render(
-      <HoverBorderGradient as='a' href='/x'>
+      <HoverBorderGradient as='a' {...link}>
         Link
       </HoverBorderGradient>,
     );

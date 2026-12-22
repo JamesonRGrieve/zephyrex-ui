@@ -104,8 +104,8 @@ describe('Cult UI/AgentSuggestCardStack (vendored, unmodified)', () => {
     const { container } = render(
       <svg>
         <AgentSuggestCardFrame x={10} y={20} width={100} height={50} fill='#fff' stroke='#000' />
-        <AgentSuggestBotBadge x={0} y={0} textColor='#333' />
-        <AgentSuggestCommitButton text='Go' fill='#eee' textColor='#111' />
+        <AgentSuggestBotBadge x={0} y={0} strokeColor='#ccc' textColor='#333' />
+        <AgentSuggestCommitButton text='Go' fill='#eee' stroke='#ccc' textColor='#111' />
       </svg>,
     );
     const [body, outline] = container.querySelectorAll('[data-slot="agent-suggest-card-frame"] rect');

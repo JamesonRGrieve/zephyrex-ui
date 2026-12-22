@@ -2,7 +2,7 @@
 // Storybook for the vendored Vengeance UI InteractiveKeyboard (MIT), unmodified.
 // Hover the keyboard and type: keys light up while the pointer is over it.
 import type { Meta, StoryObj } from '@storybook/react';
-import { expect, fn, userEvent, within } from '@storybook/test';
+import { expect, fn, userEvent, within } from 'storybook/test';
 import { InteractiveKeyboard } from './interactive-keyboard';
 
 const meta: Meta<typeof InteractiveKeyboard> = {
