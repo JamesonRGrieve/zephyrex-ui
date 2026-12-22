@@ -1,0 +1,9 @@
+{
+  "extends": "./tsconfig.vendor.json",
+  "compilerOptions": {
+    "noEmit": true,
+    "types": ["node", "vitest/globals", "@testing-library/jest-dom"]
+  },
+  "include": ["src/vendor/**/*.test.ts", "types/**/*.d.ts"],
+  "exclude": ["node_modules", "dist"]
+}

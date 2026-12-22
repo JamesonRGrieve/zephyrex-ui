@@ -11,6 +11,7 @@
     "dist",
     "src/vendor/**/*.stories.tsx",
     "src/vendor/**/*.test.tsx",
+    "src/vendor/**/*.test.ts",
     "src/vendor/**/*.fixture.ts"
   ]
 }
