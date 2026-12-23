@@ -75,9 +75,10 @@ image-collage, image-trail, interactive-book, masked-avatars,
 morphing-disclosure, perspective-carousel, pricing-tiers, research-bento-grid,
 scroll-dissolve-reveal, shared-tooltip-avatars, social-flip-button,
 spotlight-navbar and testimonials-card.
-`animated-tooltip` and `fluid-morph-bg` are held: one is "inspired by Codrops'
-Tooltip Animations" with the same shapes and names, the other carries Codrops
-morph path data, and Codrops' licence is not MIT, Apache or CC BY.
+`animated-tooltip` and `fluid-morph-bg` are left out (operator decision,
+2026-12-23): one is "inspired by Codrops' Tooltip Animations" with the same
+shapes and names, the other carries Codrops morph path data, and Codrops'
+licence is not MIT, Apache or CC BY.
 `search-modal` is not vendored either: its header says it is ported from a
 CodeGrid search modal.
 `highlight-grid` is not vendored: its header says it is ported 1:1 from a
