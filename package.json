@@ -248,6 +248,7 @@
     "@vitejs/plugin-react": "^6.0.2",
     "@vitest/coverage-v8": "^4.1.6",
     "@vitest/eslint-plugin": "^1.6.17",
+    "ajv": "^8.20.0",
     "dependency-cruiser": "^17.4.0",
     "eslint": "^9.39.4",
     "eslint-config-prettier": "^10.1.8",
@@ -283,7 +284,11 @@
   },
   "pnpm": {
     "overrides": {
-      "fast-uri": "^3.1.9"
-    }
+      "fast-uri": "^3.1.9",
+      "cross-spawn": "^7.1.2"
+    },
+    "ignoredBuiltDependencies": [
+      "cross-spawn"
+    ]
   }
 }
