@@ -58,7 +58,8 @@ describe('Magic UI/Dither (vendored, unmodified)', () => {
     const el = field(container);
     expect(el).toHaveAttribute('data-state', 'fallback');
     expect(el.style.backgroundColor).not.toBe('');
-    expect(el.style.maskImage).toBe('');
+    // happy-dom has no `maskImage` property, so read the declaration by name.
+    expect(el.style.getPropertyValue('mask-image')).toBe('');
   });
 
   it('caps the fallback opacity at full', () => {
