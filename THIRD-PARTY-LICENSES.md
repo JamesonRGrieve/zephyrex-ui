@@ -8,18 +8,29 @@ are retained here as required. No paid, noncommercial, or source-available
 
 ## Bundled runtime dependencies
 
-| Package                       | License    | Copyright / Project                                            |
-| ----------------------------- | ---------- | -------------------------------------------------------------- |
-| `animejs`                     | MIT        | © Julien Garnier — <https://github.com/juliangarnier/anime>    |
-| `motion`                      | MIT        | © Motion (Framer) — <https://github.com/motiondivision/motion> |
-| `clsx`                        | MIT        | © Luke Edwards — <https://github.com/lukeed/clsx>              |
-| `tailwind-merge`              | MIT        | © Dany Castillo — <https://github.com/dcastil/tailwind-merge>  |
-| `class-variance-authority`    | Apache-2.0 | © Joe Bell — <https://github.com/joe-bell/cva>                 |
-| `@paper-design/shaders-react` | Apache-2.0 | © Paper — <https://github.com/paper-design/shaders>            |
-| `@radix-ui/react-label`       | MIT        | © WorkOS/Radix — <https://github.com/radix-ui/primitives>      |
-| `@radix-ui/react-separator`   | MIT        | © WorkOS/Radix — <https://github.com/radix-ui/primitives>      |
-| `@radix-ui/react-switch`      | MIT        | © WorkOS/Radix — <https://github.com/radix-ui/primitives>      |
-| `@radix-ui/react-progress`    | MIT        | © WorkOS/Radix — <https://github.com/radix-ui/primitives>      |
+| Package                       | License    | Copyright / Project                                                                                          |
+| ----------------------------- | ---------- | ------------------------------------------------------------------------------------------------------------ |
+| `animejs`                     | MIT        | © Julien Garnier — <https://github.com/juliangarnier/anime>                                                  |
+| `motion`                      | MIT        | © Motion (Framer) — <https://github.com/motiondivision/motion>                                               |
+| `clsx`                        | MIT        | © Luke Edwards — <https://github.com/lukeed/clsx>                                                            |
+| `tailwind-merge`              | MIT        | © Dany Castillo — <https://github.com/dcastil/tailwind-merge>                                                |
+| `class-variance-authority`    | Apache-2.0 | © Joe Bell — <https://github.com/joe-bell/cva>                                                               |
+| `@paper-design/shaders-react` | Apache-2.0 | © Paper — <https://github.com/paper-design/shaders>                                                          |
+| `@radix-ui/react-label`       | MIT        | © WorkOS/Radix — <https://github.com/radix-ui/primitives>                                                    |
+| `@radix-ui/react-separator`   | MIT        | © WorkOS/Radix — <https://github.com/radix-ui/primitives>                                                    |
+| `@radix-ui/react-switch`      | MIT        | © WorkOS/Radix — <https://github.com/radix-ui/primitives>                                                    |
+| `@radix-ui/react-progress`    | MIT        | © WorkOS/Radix — <https://github.com/radix-ui/primitives>                                                    |
+| `framer-motion`               | MIT        | © Motion (Framer) — <https://github.com/motiondivision/motion>                                               |
+| `lenis`                       | MIT        | © darkroom.engineering — <https://github.com/darkroomengineering/lenis>                                      |
+| `qrcode-generator`            | MIT        | © Kazuhiko Arase — <https://github.com/kazuhikoarase/qrcode-generator>                                       |
+| `react-icons`                 | MIT        | © Goran Gajic — <https://github.com/react-icons/react-icons> (icon sets under their own licenses, see below) |
+| `@phosphor-icons/react`       | MIT        | © Tobias Fried / Phosphor — <https://github.com/phosphor-icons/react>                                        |
+| `@hugeicons/react`            | MIT        | © Hugeicons — <https://github.com/hugeicons/hugeicons>                                                       |
+| `@hugeicons/core-free-icons`  | MIT        | © Hugeicons — <https://github.com/hugeicons/hugeicons>                                                       |
+
+`react-icons` repackages third-party icon sets, each under its own license. The
+vendored components use Font Awesome Free brand icons (`FaGithub`, `FaXTwitter`),
+which are **CC BY 4.0**: icons by Fonticons, Inc. — <https://fontawesome.com/license/free>.
 
 Additionally, the **forms** category re-exports **`@jgrieve/forms`** (the
 `dynamic-form` sibling library), which is **AGPL-3.0-or-later** — the same license

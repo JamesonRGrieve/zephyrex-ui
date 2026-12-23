@@ -25,8 +25,8 @@ edit.
 | **shadcn/ui** (new-york)            | MIT      | <https://github.com/shadcn-ui/ui> (registry <https://ui.shadcn.com/r/styles/new-york/>)      | `shadcn/`: every `registry:ui` item the new-york style serves (54), plus its `hooks/use-mobile` and `hooks/use-toast`. Items only published for the v4 styles are not vendored            |
 | **Motion Primitives** (ibelick)     | MIT      | <https://github.com/ibelick/motion-primitives> (`components/core/` + `hooks/`)               | `motion-primitives/`: full core set (33 components) + internal hooks (useClickOutside, usePreventScroll)                                                                                  |
 | **Magic UI** (magicuidesign)        | MIT      | <https://github.com/magicuidesign/magicui> (`apps/www/registry/magicui/`)                    | `magicui/`: full distinctive set (80, `dither` + `floating-3d-particles` from `2e61cc2`); `tweet-card` + `client-tweet-card` vendored as-is (need react-tweet + network)                  |
-| **Vengeance UI** (Ashutoshx7)       | MIT      | <https://github.com/Ashutoshx7/VengenceUI> (`src/components/ui/`)                            | `vengeance/`: 37 components, listed under _Vengeance UI components_ below                                                                                                                 |
-| **Watermelon UI** (WatermelonCorp)  | MIT      | <https://github.com/WatermelonCorp/watermelon-platform> (`src/components/ui/`)               | `watermelon/`: progressive-blur, resilient-image, kbd                                                                                                                                     |
+| **Vengeance UI** (Ashutoshx7)       | MIT      | <https://github.com/Ashutoshx7/VengenceUI> (`src/components/ui/`)                            | `vengeance/`: 45 components, listed under _Vengeance UI components_ below                                                                                                                 |
+| **Watermelon UI** (WatermelonCorp)  | MIT      | <https://github.com/WatermelonCorp/watermelon-platform> (`src/components/ui/`)               | `watermelon/`: progressive-blur, resilient-image, kbd, file-explorer (+ its `lib/hugeicons` re-exports)                                                                                   |
 | **Aceternity UI** (Manu Arora)      | MIT      | <https://ui.aceternity.com/components> (registry `ui.aceternity.com/registry/`)              | `aceternity/`: every free (MIT) component the registry serves (111), including the canvas, WebGL and Three.js effects; Pro-tier blocks are not vendored                                   |
 | **Cult UI** (nolly-studio)          | MIT      | <https://github.com/nolly-studio/cult-ui> (`apps/www/registry/default/ui/`)                  | `cult-ui/`: 91 of the registry's components so far (in progress: those needing no new dependency first)                                                                                   |
 | **Fancy** (danielpetho)             | MIT      | <https://github.com/danielpetho/fancy> (`src/fancy/components/`, `src/hooks/`, `src/utils/`) | `fancy/`: every component (45: text, blocks, physics, image, filter, background, carousel), flattened by file name, plus the hooks and utils they import (`fancy/hooks/`, `fancy/utils/`) |
@@ -47,8 +47,8 @@ byte for byte; the rest already matched.
 | shadcn/ui         | registry `styles/new-york`   | none changed (registry content lacks a trailing newline); the other 43 new-york items newly vendored                                                                                                                                                            |
 | Motion Primitives | `120f64f` (2026-09-28)       | none (all match)                                                                                                                                                                                                                                                |
 | Magic UI          | `b0b2e49` (2026-11-17)       | animated-circular-progress-bar, client-tweet-card, code-comparison, cool-mode, dia-text-reveal, dot-pattern, dotted-map, file-tree, icon-cloud, magic-card, particles, pixel-image, ripple-button, smooth-cursor, tweet-card, typing-animation, warp-background |
-| Vengeance UI      | `238ed97` (2026-11-23)       | candy-button; 34 more newly vendored on 2026-12-22 from `bef59e3`                                                                                                                                                                                               |
-| Watermelon UI     | `78338a9` (2026-11-23)       | none (all match)                                                                                                                                                                                                                                                |
+| Vengeance UI      | `238ed97` (2026-11-23)       | candy-button; 34 more newly vendored on 2026-12-22 and 8 on 2026-12-23 from `bef59e3`                                                                                                                                                                           |
+| Watermelon UI     | `78338a9` (2026-11-23)       | none (all match); file-explorer + `lib/hugeicons` newly vendored on 2026-12-23 (identical at `f798896`)                                                                                                                                                         |
 | Aceternity UI     | registry `ui.aceternity.com` | none changed (all match, modulo trailing newline); the other 108 free components newly vendored                                                                                                                                                                 |
 | Cult UI           | `d71b142` (2026-10-28)       | bg-animate-button, gradient-heading, texture-button; 57 more newly vendored on 2026-12-05; 26 more on 2026-12-09; 5 more on 2026-12-10                                                                                                                          |
 | Fancy             | `adde0de` (2026-11-22)       | none changed; 42 components + 5 hooks + 2 utils newly vendored                                                                                                                                                                                                  |
@@ -63,10 +63,19 @@ radial-glow-button, stacked-logos, twisting-ribbon and typing-keyboard.
 Then 11 more: books-showcase, interactive-keyboard, light-lines,
 line-hover-link, liquid-button, liquid-metal, liquid-ocean, liquid-text,
 model-viewer, solar-system and tap-reveal.
+Then, with the #570 packages (2026-12-23), 8 more: github-button (with the
+liquid-gradient `Liquid` fill it imports), pricing-section, share-sheet,
+smooth-scroll, staggerText, stats-counter and testinomial-card2.
+`search-modal` is not vendored either: its header says it is ported from a
+CodeGrid search modal.
 `highlight-grid` is not vendored: its header says it is ported 1:1 from a
 CodeGrid experiment, and CodeGrid ports are excluded.
 
-Known upstream quirks in Vengeance UI, left as is: `kinetic-text-loader`'s
+Known upstream quirks in Vengeance UI, left as is: `github-button` links to
+`Ashutoshx11/VengeanceUI`, not the repository it ships in, and labels its
+button "Get Started". `liquid-gradient` gives every layer's gradient the same
+SVG id. `smooth-scroll` destroys Lenis on unmount but never cancels its
+requestAnimationFrame loop. `kinetic-text-loader`'s
 inline stylesheet `@import`s Roboto from Google Fonts at render time.
 `border-beam` ships a styled-jsx `<style jsx>` block (rendered as a plain
 stylesheet, with a console warning). `animated-rays` (`animate-aurora-bg`),

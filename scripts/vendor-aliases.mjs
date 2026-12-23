@@ -24,6 +24,7 @@ export const VENDOR_ALIAS_PREFIXES = [
 // Single-file aliases that are not a prefix match.
 export const VENDOR_ALIAS_FILES = [
   ['@/registry/new-york/lib/utils', 'src/lib/utils.ts'],
+  ['@/lib/hugeicons', 'src/vendor/watermelon/lib/hugeicons.ts'],
   ['@/utils/cn', 'src/lib/utils.ts'],
 ];
 

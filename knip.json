@@ -6,6 +6,7 @@
   "ignoreDependencies": [
     "@testing-library/react",
     "@testing-library/user-event",
+    "ajv",
     "eslint-plugin-eslint-comments",
     "eslint-plugin-promise",
     "playwright"

@@ -32,6 +32,7 @@
       "@/registry/new-york/ui/*": ["./src/vendor/shadcn/*"],
       "@/registry/new-york/hooks/*": ["./src/vendor/shadcn/hooks/*"],
       "@/registry/new-york/lib/utils": ["./src/lib/utils"],
+      "@/lib/hugeicons": ["./src/vendor/watermelon/lib/hugeicons"],
       "@/hooks/*": ["./src/vendor/shadcn/hooks/*", "./src/vendor/motion-primitives/hooks/*", "./src/vendor/fancy/hooks/*"],
       "@/utils/cn": ["./src/lib/utils"],
       "@/utils/*": ["./src/vendor/fancy/utils/*"],
