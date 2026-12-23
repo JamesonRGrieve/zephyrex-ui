@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
-import { fireEvent, render, screen, waitFor } from '@testing-library/react';
+import { fireEvent, render, screen } from '@testing-library/react';
 import { afterEach, describe, expect, it } from 'vitest';
 import ExpandableBentoGrid from './expandable-bento-grid';
 
@@ -36,21 +36,23 @@ describe('Vengeance UI/ExpandableBentoGrid (vendored, unmodified)', () => {
     expect(document.body.style.overflow).toBe('hidden');
   });
 
-  it('closes on Escape', async () => {
+  // The expanded card's exit uses shared layout animations that never finish in happy-dom, so
+  // closing is checked through the page scroll lock the component releases when it closes.
+  it('closes on Escape', () => {
     render(<ExpandableBentoGrid items={items} />);
     fireEvent.click(screen.getByText('Everywhere'));
     expect(screen.getByText('Sync details.')).toBeInTheDocument();
+    expect(document.body.style.overflow).toBe('hidden');
     fireEvent.keyDown(window, { key: 'Escape' });
-    await waitFor(() => expect(screen.queryByText('Sync details.')).not.toBeInTheDocument());
     expect(document.body.style.overflow).toBe('auto');
   });
 
-  it('closes on a click outside the expanded card but not inside it', async () => {
+  it('closes on a click outside the expanded card but not inside it', () => {
     render(<ExpandableBentoGrid items={items} />);
     fireEvent.click(screen.getByText('Find anything'));
     fireEvent.mouseDown(screen.getByText('Search details.'));
-    expect(screen.getByText('Search details.')).toBeInTheDocument();
+    expect(document.body.style.overflow).toBe('hidden');
     fireEvent.mouseDown(document.body);
-    await waitFor(() => expect(screen.queryByText('Search details.')).not.toBeInTheDocument());
+    expect(document.body.style.overflow).toBe('auto');
   });
 });

@@ -38,8 +38,10 @@ describe('Vengeance UI/AnimatedButton (vendored, unmodified)', () => {
   });
 
   it('renders as another motion element through `as`', () => {
+    // The props type is the button's, so link-only attributes go through a spread.
+    const link: Record<string, string> = { href: '/docs' };
     render(
-      <AnimatedButton as='a' href='/docs'>
+      <AnimatedButton as='a' {...link}>
         Docs
       </AnimatedButton>,
     );

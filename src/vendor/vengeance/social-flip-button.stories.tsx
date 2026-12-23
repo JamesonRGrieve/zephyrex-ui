@@ -3,7 +3,7 @@
 // group: the letters flip to their icons. The default icons are Font Awesome brand icons
 // (CC BY 4.0) through react-icons.
 import type { Meta, StoryObj } from '@storybook/react';
-import { Github, Mail, Rss } from 'lucide-react';
+import { GitBranch, Mail, Rss } from 'lucide-react';
 import SocialFlipButton from './social-flip-button';
 
 const meta: Meta<typeof SocialFlipButton> = {
@@ -20,7 +20,7 @@ export const Contact: Story = {};
 export const Custom: Story = {
   args: {
     items: [
-      { letter: 'Z', icon: <Github className='size-4' />, label: 'Source', href: '#' },
+      { letter: 'Z', icon: <GitBranch className='size-4' />, label: 'Source', href: '#' },
       { letter: 'U', icon: <Mail className='size-4' />, label: 'Email', href: '#' },
       { letter: 'I', icon: <Rss className='size-4' />, label: 'Feed', href: '#' },
     ],

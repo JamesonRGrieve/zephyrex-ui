@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
-import { act, fireEvent, render, screen } from '@testing-library/react';
-import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { fireEvent, render, screen, waitFor } from '@testing-library/react';
+import { describe, expect, it } from 'vitest';
 import { SharedTooltipAvatars } from './shared-tooltip-avatars';
 
 const items = [
@@ -9,13 +9,6 @@ const items = [
 ];
 
 describe('Vengeance UI/SharedTooltipAvatars (vendored, unmodified)', () => {
-  beforeEach(() => {
-    vi.useFakeTimers();
-  });
-  afterEach(() => {
-    vi.useRealTimers();
-  });
-
   it('stacks one focusable avatar per item', () => {
     render(<SharedTooltipAvatars items={items} data-testid='stack' />);
     const avatars = screen.getAllByRole('listitem');
@@ -26,37 +19,27 @@ describe('Vengeance UI/SharedTooltipAvatars (vendored, unmodified)', () => {
     expect(screen.queryByRole('tooltip')).not.toBeInTheDocument();
   });
 
-  it('shows one shared tooltip naming the hovered or focused avatar', () => {
+  // Real timers: under fake timers motion's frame loop never runs, so exits never finish.
+  it('shows one shared tooltip naming the hovered or focused avatar', async () => {
     render(<SharedTooltipAvatars items={items} />);
     const [ada, bo] = screen.getAllByRole('listitem') as [HTMLElement, HTMLElement];
     fireEvent.mouseEnter(ada);
     expect(screen.getByRole('tooltip')).toHaveTextContent('Ada Park');
     fireEvent.focus(bo);
     // the label swaps with an exit-then-enter transition
-    act(() => {
-      vi.advanceTimersByTime(500);
-    });
+    await waitFor(() => expect(screen.getByRole('tooltip')).toHaveTextContent('Bo Lind'));
     expect(screen.getAllByRole('tooltip')).toHaveLength(1);
-    expect(screen.getByRole('tooltip')).toHaveTextContent('Bo Lind');
   });
 
-  it('hides the tooltip 150ms after the pointer leaves, unless it re-enters', () => {
+  it('hides the tooltip 150ms after the pointer leaves, unless it re-enters', async () => {
     render(<SharedTooltipAvatars items={items} />);
     const [ada, bo] = screen.getAllByRole('listitem') as [HTMLElement, HTMLElement];
     fireEvent.mouseEnter(ada);
     fireEvent.mouseLeave(ada);
-    act(() => {
-      vi.advanceTimersByTime(100);
-    });
     fireEvent.mouseEnter(bo);
-    act(() => {
-      vi.advanceTimersByTime(200);
-    });
+    await new Promise((resolve) => setTimeout(resolve, 300));
     expect(screen.getByRole('tooltip')).toBeInTheDocument();
     fireEvent.blur(bo);
-    act(() => {
-      vi.advanceTimersByTime(1000);
-    });
-    expect(screen.queryByRole('tooltip')).not.toBeInTheDocument();
+    await waitFor(() => expect(screen.queryByRole('tooltip')).not.toBeInTheDocument());
   });
 });

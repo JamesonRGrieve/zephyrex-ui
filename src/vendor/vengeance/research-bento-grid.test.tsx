@@ -27,7 +27,7 @@ describe('Vengeance UI/ResearchBentoGrid (vendored, unmodified)', () => {
     expect(pressed()).toEqual(['Select GitHub']);
     expect(screen.getByText('$32,000')).toBeInTheDocument();
     expect(screen.getByText('Between releases? Pause your workspace and resume when the next sprint is ready.')).toBeInTheDocument();
-  });
+  }, 30_000); // the first render builds every tile grid and took 7.3s on a 4-core lane
 
   it('selects a brand on click and reports it', () => {
     const onSelectedBrandChange = vi.fn();
