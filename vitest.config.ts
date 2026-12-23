@@ -23,6 +23,9 @@ export default defineConfig({
     include: ['tests/**/*.test.{ts,tsx}', 'src/**/*.test.{ts,tsx}'],
     exclude: ['node_modules/**', 'dist/**', 'storybook-static/**'],
     environment: 'happy-dom',
+    // Tests never load iframe pages: a rendered embed (e.g. YouTube) otherwise fetches the real
+    // page over the network, which made a gate time out on a slow runner (2026-12-23).
+    environmentOptions: { happyDOM: { settings: { disableIframePageLoading: true } } },
     globals: true,
     setupFiles: ['./tests/setup.ts'],
     // react-tweet imports CSS modules from its dist; inline it so Vite
