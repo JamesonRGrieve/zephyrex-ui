@@ -61,8 +61,8 @@
     "test:watch": "vitest",
     "test:coverage": "vitest run --coverage",
     "test:storybook": "sh ./scripts/run-storybook-playwright-tests.sh",
-    "compile": "tsc -p tsconfig.compile.json && cp src/app/globals.css dist/styles.css",
-    "compile:vendor": "tsc -p tsconfig.vendor.json && tsc-alias -p tsconfig.vendor.json",
+    "compile": "tsc -p tsconfig.compile.json && pnpm compile:vendor && cp src/app/globals.css dist/styles.css",
+    "compile:vendor": "tsc -p tsconfig.vendor.json || [ $? -eq 2 ] && tsc-alias -p tsconfig.vendor.json",
     "exports:check": "node scripts/exports-check.mjs",
     "prepare": "git config core.hooksPath .githooks 2>/dev/null || true",
     "precommit": "pnpm compile && pnpm check",
@@ -70,7 +70,7 @@
     "storybook": "storybook dev -p 6006",
     "storybook-build": "storybook build",
     "build-storybook": "storybook build",
-    "check": "pnpm lint:ratchet && pnpm format && pnpm typecheck:ratchet && pnpm symmetry:ratchet && pnpm js-coverage:ratchet && pnpm knip:ratchet && pnpm deps:ratchet && pnpm type-coverage:ratchet && pnpm strict:ratchet && pnpm test:typecheck:ratchet && pnpm vendor:typecheck:ratchet && pnpm important:ratchet && pnpm css:ratchet && pnpm biome:ratchet && pnpm animation:ratchet && pnpm theme:ratchet && pnpm size-limit && pnpm lockfile:validate && pnpm test"
+    "check": "pnpm lint:ratchet && pnpm format && pnpm typecheck:ratchet && pnpm symmetry:ratchet && pnpm js-coverage:ratchet && pnpm knip:ratchet && pnpm deps:ratchet && pnpm type-coverage:ratchet && pnpm strict:ratchet && pnpm test:typecheck:ratchet && pnpm vendor:typecheck:ratchet && pnpm important:ratchet && pnpm css:ratchet && pnpm biome:ratchet && pnpm animation:ratchet && pnpm theme:ratchet && pnpm size-limit && pnpm exports:check && pnpm lockfile:validate && pnpm test"
   },
   "repository": {
     "type": "git",
