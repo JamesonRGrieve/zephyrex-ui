@@ -23,6 +23,9 @@ describe('Vengeance UI/TestimonialsCard2 (vendored, unmodified)', () => {
     // React stops the native event at its root, so it never reaches the body.
     const onCardClick = vi.fn();
     document.body.addEventListener('click', onCardClick);
+    // happy-dom follows a clicked link (here: opens x.com in a new page), so cancel the navigation first
+    const noNavigate = (event: Event) => event.preventDefault();
+    document.addEventListener('click', noNavigate, true);
     render(<TestimonialsCard2 items={items} />);
     const links = screen.getAllByRole('link');
     expect(links).toHaveLength(1);
@@ -32,6 +35,7 @@ describe('Vengeance UI/TestimonialsCard2 (vendored, unmodified)', () => {
     fireEvent.click(links[0] as HTMLElement);
     expect(onCardClick).not.toHaveBeenCalled();
     document.body.removeEventListener('click', onCardClick);
+    document.removeEventListener('click', noNavigate, true);
   });
 
   it('renders an empty row for no testimonials, with the caller class', () => {
