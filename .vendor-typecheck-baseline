@@ -1,16 +1,7 @@
-1 src/vendor/aceternity/animated-modal.tsx TS2345
-2 src/vendor/aceternity/background-beams-with-collision.tsx TS2322
-1 src/vendor/aceternity/stars-background.tsx TS2322
-1 src/vendor/motion-primitives/accordion.tsx TS2698
 1 src/vendor/motion-primitives/disclosure.tsx TS2571
 1 src/vendor/motion-primitives/disclosure.tsx TS2698
-1 src/vendor/motion-primitives/dock.tsx TS2769
 1 src/vendor/motion-primitives/glow-effect.tsx TS2322
 1 src/vendor/motion-primitives/morphing-popover.tsx TS2322
-1 src/vendor/motion-primitives/morphing-popover.tsx TS2345
-1 src/vendor/motion-primitives/scroll-progress.tsx TS2353
 1 src/vendor/motion-primitives/spinning-text.tsx TS2322
 1 src/vendor/motion-primitives/toolbar-dynamic.tsx TS2322
-1 src/vendor/motion-primitives/toolbar-dynamic.tsx TS2345
 1 src/vendor/motion-primitives/toolbar-expandable.tsx TS2322
-1 src/vendor/motion-primitives/toolbar-expandable.tsx TS2345
