@@ -27,7 +27,10 @@ describe('Cult UI/MarketingFeatureCode (vendored, unmodified)', () => {
   it('copies the whole snippet and confirms, then resets', async () => {
     const writeText = vi.spyOn(navigator.clipboard, 'writeText').mockResolvedValue(undefined);
     render(<NetworkPolicySection />);
-    await act(async () => fireEvent.click(screen.getByRole('button', { name: 'Copy code snippet' })));
+    await act(async () => {
+      fireEvent.click(screen.getByRole('button', { name: 'Copy code snippet' }));
+      await Promise.resolve();
+    });
     expect(writeText).toHaveBeenCalledWith(expect.stringContaining("allowedDomains: ['api.openai.com', '*.vercel.app']"));
     expect(screen.getByRole('button', { name: 'Copied code snippet' })).toBeInTheDocument();
     await waitFor(() => expect(screen.getByRole('button', { name: 'Copy code snippet' })).toBeInTheDocument(), { timeout: 2500 });
@@ -36,11 +39,17 @@ describe('Cult UI/MarketingFeatureCode (vendored, unmodified)', () => {
   it('stays idle without code or when the clipboard refuses', async () => {
     const writeText = vi.spyOn(navigator.clipboard, 'writeText').mockRejectedValue(new Error('denied'));
     const { unmount } = render(<NetworkPolicyCodeBlock>x</NetworkPolicyCodeBlock>);
-    await act(async () => fireEvent.click(screen.getByRole('button', { name: 'Copy code snippet' })));
+    await act(async () => {
+      fireEvent.click(screen.getByRole('button', { name: 'Copy code snippet' }));
+      await Promise.resolve();
+    });
     expect(writeText).not.toHaveBeenCalled();
     unmount();
     render(<NetworkPolicyCodeBlock codeToCopy='x'>x</NetworkPolicyCodeBlock>);
-    await act(async () => fireEvent.click(screen.getByRole('button', { name: 'Copy code snippet' })));
+    await act(async () => {
+      fireEvent.click(screen.getByRole('button', { name: 'Copy code snippet' }));
+      await Promise.resolve();
+    });
     expect(writeText).toHaveBeenCalledWith('x');
     expect(screen.getByRole('button', { name: 'Copy code snippet' })).toBeInTheDocument();
   });

@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 // Storybook for the vendored Magic UI Pointer (MIT), unmodified.
 import type { Meta, StoryObj } from '@storybook/react';
+import type { ReactNode } from 'react';
 import { Pointer } from './pointer';
 
 const meta: Meta<typeof Pointer> = {
@@ -13,7 +14,7 @@ export default meta;
 
 type Story = StoryObj<typeof Pointer>;
 
-const Area = ({ children }: { children: React.ReactNode }) => (
+const Area = ({ children }: { children: ReactNode }) => (
   <div className='relative flex h-64 w-full items-center justify-center rounded-lg border bg-muted text-muted-foreground'>
     Move the mouse over this area
     {children}

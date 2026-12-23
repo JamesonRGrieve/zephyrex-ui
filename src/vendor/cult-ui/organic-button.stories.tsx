@@ -21,4 +21,4 @@ export const Primary: Story = {};
 export const Secondary: Story = { args: { variantColor: 'secondary' } };
 export const DitherLarge: Story = { args: { variantColor: 'dither', size: 'lg' } };
 export const ToggleOffSmall: Story = { args: { variantColor: 'toggleOff', size: 'sm', animationSpeed: 'fast' } };
-export const External: Story = { args: { href: 'https://example.com', label: 'Visit site' } };
+export const ExternalLink: Story = { args: { href: 'https://example.com', label: 'Visit site' } };

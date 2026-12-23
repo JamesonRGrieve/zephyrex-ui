@@ -42,7 +42,9 @@ describe('Aceternity/Compare (vendored, unmodified)', () => {
     render(<Compare className='cmp-root' firstImage='a.png' secondImage='b.png' slideMode='drag' />);
     const root = surface();
     fireEvent.mouseMove(root, { clientX: 100 });
-    await new Promise((resolve) => setTimeout(resolve, 50));
+    await new Promise((resolve) => {
+      setTimeout(resolve, 50);
+    });
     expect(clip()).toBe('inset(0 50% 0 0)');
     fireEvent.mouseDown(root, { clientX: 100 });
     fireEvent.mouseMove(root, { clientX: 300 });

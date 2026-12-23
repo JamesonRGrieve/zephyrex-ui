@@ -18,7 +18,9 @@ describe('Cult UI/AppleWatchUltra (vendored, unmodified)', () => {
 
   it('opens a complication in the centre, then returns to the time', async () => {
     render(<AppleWatchUltra />);
-    act(() => fireEvent.click(screen.getByRole('button', { name: 'UV Index' })));
+    act(() => {
+      fireEvent.click(screen.getByRole('button', { name: 'UV Index' }));
+    });
     expect(screen.getByRole('button', { name: 'UV Index' })).toHaveClass('scale-125');
     expect(await screen.findByText('Moderate')).toBeInTheDocument();
     expect(screen.getAllByText('UV Index').length).toBeGreaterThan(0);
@@ -32,7 +34,9 @@ describe('Cult UI/AppleWatchUltra (vendored, unmodified)', () => {
     fireEvent.click(screen.getByTitle('Click to rotate compass'));
     expect(rotated()).not.toBeNull();
     expect(flashing(container)).toBe(false);
-    act(() => fireEvent.click(screen.getByTitle('Action Button')));
+    act(() => {
+      fireEvent.click(screen.getByTitle('Action Button'));
+    });
     expect(flashing(container)).toBe(true);
     await waitFor(() => expect(flashing(container)).toBe(false));
   });

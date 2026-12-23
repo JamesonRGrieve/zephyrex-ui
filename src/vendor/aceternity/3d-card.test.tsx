@@ -1,6 +1,5 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 import { fireEvent, render, screen } from '@testing-library/react';
-
 import { describe, expect, it } from 'vitest';
 import { CardBody, CardContainer, CardItem } from './3d-card';
 

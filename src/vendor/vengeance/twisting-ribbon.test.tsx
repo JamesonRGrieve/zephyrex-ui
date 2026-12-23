@@ -1,7 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 import { act, render } from '@testing-library/react';
-import type { Mock } from 'vitest';
-import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, type Mock, vi } from 'vitest';
 import { restoreStubs, stubAnimationFrame, stubCanvas } from '../../../tests/vendor-stubs';
 import { TwistingRibbon } from './twisting-ribbon';
 
@@ -27,7 +26,9 @@ describe('Vengeance UI/TwistingRibbon (vendored, unmodified)', () => {
     expect(context.fill).toHaveBeenCalledTimes(16);
     expect(context.scale).toHaveBeenCalledWith(window.devicePixelRatio, window.devicePixelRatio);
 
-    act(() => vi.advanceTimersByTime(16));
+    act(() => {
+      vi.advanceTimersByTime(16);
+    });
     expect(context.clearRect).toHaveBeenCalledTimes(2);
     expect(context.fill).toHaveBeenCalledTimes(32);
   });
@@ -51,7 +52,9 @@ describe('Vengeance UI/TwistingRibbon (vendored, unmodified)', () => {
     expect(remove).toHaveBeenCalledWith('resize', expect.any(Function));
     expect(window.cancelAnimationFrame).toHaveBeenCalled();
     context.clearRect.mockClear();
-    act(() => vi.advanceTimersByTime(100));
+    act(() => {
+      vi.advanceTimersByTime(100);
+    });
     expect(context.clearRect).not.toHaveBeenCalled();
   });
 });

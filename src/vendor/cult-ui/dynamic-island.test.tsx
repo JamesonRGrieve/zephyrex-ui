@@ -31,7 +31,7 @@ function Probe() {
   );
 }
 
-function Scheduler() {
+function SchedulerDemo() {
   useScheduledAnimations([
     { size: SIZE_PRESETS.COMPACT, delay: 10 },
     { size: SIZE_PRESETS.LONG, delay: 10 },
@@ -98,7 +98,7 @@ describe('Cult UI/DynamicIsland (vendored, unmodified)', () => {
   it('schedules animations from a child hook', async () => {
     render(
       <DynamicIslandProvider>
-        <Scheduler />
+        <SchedulerDemo />
         <Probe />
       </DynamicIslandProvider>,
     );

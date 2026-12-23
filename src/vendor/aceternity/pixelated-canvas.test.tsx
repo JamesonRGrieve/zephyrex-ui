@@ -28,7 +28,7 @@ describe('Aceternity/PixelatedCanvas (vendored, unmodified)', () => {
     await vi.waitFor(() => expect(error).toHaveBeenCalledWith('Failed to load image for PixelatedCanvas:', 'missing.png'));
   });
 
-  it('re-sizes on window resize when responsive', async () => {
+  it('re-sizes on window resize when responsive', () => {
     stubCanvas();
     stubImageLoad('load');
     const add = vi.spyOn(window, 'addEventListener');

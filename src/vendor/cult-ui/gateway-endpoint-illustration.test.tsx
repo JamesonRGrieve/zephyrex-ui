@@ -11,8 +11,8 @@ describe('Cult UI/GatewayEndpointIllustration (vendored, unmodified)', () => {
     const svg = slot(container, 'gateway-endpoint') as SVGSVGElement;
     expect(svg).toHaveClass('mx-auto');
     for (const corner of ['top-left', 'top-right', 'bottom-left', 'bottom-right']) {
-      expect(slot(svg, `gateway-endpoint-${corner}-icon`), corner).not.toBeNull();
-      expect(slot(svg, `gateway-endpoint-${corner}-line`), corner).not.toBeNull();
+      expect(slot(svg, `gateway-endpoint-${corner}-icon`)).not.toBeNull();
+      expect(slot(svg, `gateway-endpoint-${corner}-line`)).not.toBeNull();
     }
     expect(slot(svg, 'gateway-endpoint-openai-icon')).not.toBeNull();
     expect(slot(svg, 'gateway-endpoint-more-icon')).not.toBeNull();

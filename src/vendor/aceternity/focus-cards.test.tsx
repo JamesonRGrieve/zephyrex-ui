@@ -10,7 +10,7 @@ describe('Aceternity/FocusCards (vendored, unmodified)', () => {
     expect(screen.getAllByRole('img')).toHaveLength(2);
     expect(screen.getByText('Card 0')).toBeInTheDocument();
     const cards = container.querySelectorAll('img');
-    fireEvent.mouseEnter(cards[0]?.parentElement as HTMLElement);
+    fireEvent.mouseEnter(cards[0].parentElement as HTMLElement);
     expect(container.innerHTML).toContain('blur');
   });
 });

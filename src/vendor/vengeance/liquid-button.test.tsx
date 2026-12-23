@@ -139,7 +139,9 @@ describe('Vengeance UI/LiquidButton (vendored, unmodified)', () => {
 
     fireEvent.pointerDown(button, { clientX: 40, clientY: 20 });
     expect(turbulence.getAttribute('seed')).not.toBe('8');
-    act(() => vi.advanceTimersByTime(48));
+    act(() => {
+      vi.advanceTimersByTime(48);
+    });
     expect(ripple.style.display).toBe('block');
     expect(Number(ripple.getAttribute('r'))).toBeGreaterThan(0);
   });

@@ -6,10 +6,10 @@ import { restoreStubs, stubAnimationFrame, stubCanvas } from '../../../tests/ven
 import { LiquidText } from './liquid-text';
 
 // happy-dom has no WebGL; a stand-in renderer records what the component asks of it.
-const gl = vi.hoisted(() => ({ fail: false, instances: [] as Array<Record<string, unknown>> }));
+const gl = vi.hoisted(() => ({ fail: false, instances: [] as object[] }));
 
 vi.mock('three', async (importOriginal) => {
-  const actual = await importOriginal<typeof import('three')>();
+  const actual = await importOriginal<typeof THREE>();
   class FakeRenderer {
     domElement = document.createElement('canvas');
     renderLists = { dispose: vi.fn() };
@@ -23,7 +23,7 @@ vi.mock('three', async (importOriginal) => {
       if (gl.fail) {
         throw new Error('no WebGL');
       }
-      gl.instances.push(this as unknown as Record<string, unknown>);
+      gl.instances.push(this);
     }
   }
   return { ...actual, WebGLRenderer: FakeRenderer };
@@ -59,9 +59,11 @@ describe('Vengeance UI/LiquidText (vendored, unmodified)', () => {
     const r = renderer();
     expect(container.querySelector('canvas')).toBe(r.domElement);
     expect(r.setClearColor).toHaveBeenCalledWith(0x000000, 0);
-    const frames = r.render.mock.calls.length;
-    act(() => vi.advanceTimersByTime(64));
-    expect(r.render.mock.calls.length).toBeGreaterThan(frames);
+    const framesBefore = r.render.mock.calls.length;
+    act(() => {
+      vi.advanceTimersByTime(64);
+    });
+    expect(r.render.mock.calls.length).toBeGreaterThan(framesBefore);
   });
 
   it('redraws its text texture when the page switches theme', async () => {
@@ -96,8 +98,10 @@ describe('Vengeance UI/LiquidText (vendored, unmodified)', () => {
     expect(r.dispose).toHaveBeenCalled();
     expect(r.forceContextLoss).toHaveBeenCalled();
     expect(window.cancelAnimationFrame).toHaveBeenCalled();
-    const frames = r.render.mock.calls.length;
-    act(() => vi.advanceTimersByTime(64));
-    expect(r.render.mock.calls.length).toBe(frames);
+    const framesBefore = r.render.mock.calls.length;
+    act(() => {
+      vi.advanceTimersByTime(64);
+    });
+    expect(r.render.mock.calls.length).toBe(framesBefore);
   });
 });

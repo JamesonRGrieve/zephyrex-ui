@@ -21,9 +21,13 @@ describe('Vengeance UI/CopyButton (vendored, unmodified)', () => {
     expect(writeText).toHaveBeenCalledWith('pnpm add x');
     expect(button.querySelector('svg')).toHaveClass('lucide-check');
 
-    act(() => vi.advanceTimersByTime(1999));
+    act(() => {
+      vi.advanceTimersByTime(1999);
+    });
     expect(button.querySelector('svg')).toHaveClass('lucide-check');
-    act(() => vi.advanceTimersByTime(1));
+    act(() => {
+      vi.advanceTimersByTime(1);
+    });
     expect(button.querySelector('svg')).toHaveClass('lucide-copy');
   });
 

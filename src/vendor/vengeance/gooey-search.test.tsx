@@ -44,7 +44,10 @@ describe('Vengeance UI/GooeySearch (vendored, unmodified)', () => {
   });
 
   it('uses onSearch instead of the local items, and clears when the query empties', async () => {
-    const onSearch = vi.fn(async (q: string) => [`${q} one`, `${q} two`]);
+    const onSearch = vi.fn(async (q: string) => {
+      await Promise.resolve();
+      return [`${q} one`, `${q} two`];
+    });
     render(<GooeySearch items={fruit} onSearch={onSearch} debounceMs={10} />);
     const input = open();
     fireEvent.change(input, { target: { value: 'zen' } });

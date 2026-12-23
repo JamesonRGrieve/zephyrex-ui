@@ -35,7 +35,7 @@ export default meta;
 
 type Story = StoryObj<typeof Highlighter>;
 
-export const Highlight: Story = {
+export const Highlighted: Story = {
   render: (args) => (
     <p className='text-2xl text-foreground'>
       The most <Highlighter {...args}>important</Highlighter> words stand out.
@@ -45,5 +45,5 @@ export const Highlight: Story = {
 
 export const Underline: Story = {
   args: { action: 'underline', color: '#6d28d9' },
-  render: Highlight.render,
+  render: Highlighted.render,
 };

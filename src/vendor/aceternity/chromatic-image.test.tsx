@@ -26,7 +26,9 @@ describe('Aceternity/ChromaticImage (vendored, unmodified)', () => {
     stubCanvas();
     stubImageLoad('error');
     const { container } = render(<ChromaticImage src='missing.png' alt='Photo' />);
-    await new Promise((resolve) => setTimeout(resolve, 20));
+    await new Promise((resolve) => {
+      setTimeout(resolve, 20);
+    });
     expect(screen.getByAltText('Photo')).toHaveClass('opacity-100');
     expect(canvasOf(container)).toHaveClass('opacity-0');
   });

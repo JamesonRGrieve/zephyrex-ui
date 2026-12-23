@@ -32,7 +32,7 @@ describe('Cult UI/HaloToast (vendored, unmodified)', () => {
     expect(card).toHaveAttribute('data-slot', 'toast-halo-card');
     const [title, body] = container.querySelectorAll('p');
     expect(title).toHaveTextContent('Saved');
-    expect(title?.querySelectorAll('span')).toHaveLength(5);
+    expect(title.querySelectorAll('span')).toHaveLength(5);
     expect(body).toHaveTextContent('All good');
     expect(container.querySelector('[data-slot="toast-halo-card-surface"]')).toHaveClass('p-4');
     expect(screen.queryByRole('button')).toBeNull();

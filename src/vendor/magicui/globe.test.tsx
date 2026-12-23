@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 import { fireEvent, render } from '@testing-library/react';
-import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import createGlobe from 'cobe';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { Globe } from './globe';
 
 // cobe needs a real WebGL context; happy-dom has none, so mock the engine and

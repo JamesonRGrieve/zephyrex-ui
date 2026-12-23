@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 import { fireEvent, render, screen, within } from '@testing-library/react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
+import { double } from '../../../tests/vendor-stubs';
 import { ShareSheet } from './share-sheet';
 
 const openSheet = () => {
@@ -49,8 +50,8 @@ describe('Vengeance UI/ShareSheet (vendored, unmodified)', () => {
 
   it('opens the X intent with the typed message in a new window', () => {
     const replace = vi.fn();
-    const popup = { opener: {} as unknown, location: { replace } };
-    vi.spyOn(window, 'open').mockReturnValue(popup as unknown as Window);
+    const popup = { opener: {} as object | null, location: { replace } };
+    vi.spyOn(window, 'open').mockReturnValue(double<Window>(popup));
     const onShare = vi.fn();
     render(<ShareSheet url='https://example.org/post' variant='message' onShare={onShare} />);
     const dialog = openSheet();

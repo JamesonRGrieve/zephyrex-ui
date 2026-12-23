@@ -40,12 +40,12 @@ describe('Cult UI/IllustrationFluidRendering (vendored, unmodified)', () => {
       </>,
     );
     const [first, second] = container.querySelectorAll('svg[data-slot="fluid-rendering"]');
-    const filterId = first?.querySelector('filter')?.id;
-    const maskId = first?.querySelector('mask')?.id;
-    expect(first?.querySelector('[data-slot="fluid-rendering-shadow-layer"]')).toHaveAttribute('filter', `url(#${filterId})`);
-    expect(first?.querySelector(`g[mask="url(#${maskId})"]`)).not.toBeNull();
-    expect(second?.querySelector('filter')?.id).not.toBe(filterId);
-    expect(second?.querySelector('mask')?.id).not.toBe(maskId);
+    const filterId = first.querySelector('filter')?.id;
+    const maskId = first.querySelector('mask')?.id;
+    expect(first.querySelector('[data-slot="fluid-rendering-shadow-layer"]')).toHaveAttribute('filter', `url(#${filterId})`);
+    expect(first.querySelector(`g[mask="url(#${maskId})"]`)).not.toBeNull();
+    expect(second.querySelector('filter')?.id).not.toBe(filterId);
+    expect(second.querySelector('mask')?.id).not.toBe(maskId);
   });
 
   it('takes its colours and size from props', () => {

@@ -13,13 +13,13 @@ describe('Cult UI/IllustrationGraph (vendored, unmodified)', () => {
     expect(svg).toHaveAttribute('width', '450');
     expect(svg).toHaveClass('w-full');
     for (const text of ['5xx', 'api / api/error rate / error rate', '40%', '20%', '0%', 'now', '12h ago', 'Investigate 12h ago / now']) {
-      expect(screen.getByText(text), text).toBeInTheDocument();
+      expect(screen.getByText(text)).toBeInTheDocument();
     }
     const [full, error] = lines(svg);
     expect(full).toHaveAttribute('stroke', '#0070F3');
-    expect(full?.getAttribute('d')).toMatch(/^M40 107 L102 107/);
-    expect(full?.getAttribute('d')?.split('L')).toHaveLength(defaultDataPoints.length);
-    expect(error?.getAttribute('d')).toMatch(/^M216\.5 107/);
+    expect(full.getAttribute('d')).toMatch(/^M40 107 L102 107/);
+    expect(full.getAttribute('d')?.split('L')).toHaveLength(defaultDataPoints.length);
+    expect(error.getAttribute('d')).toMatch(/^M216\.5 107/);
     expect(svg.querySelectorAll('line[stroke-dasharray="1 3"]')).toHaveLength(2);
   });
 

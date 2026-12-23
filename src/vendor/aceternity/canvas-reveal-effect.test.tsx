@@ -1,21 +1,24 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
+import type * as Fiber from '@react-three/fiber';
 import { render, screen } from '@testing-library/react';
 import type { ReactElement } from 'react';
 import { describe, expect, it, vi } from 'vitest';
 import { CanvasRevealEffect } from './canvas-reveal-effect';
 
-type ShaderProps = { source: string; uniforms: Record<string, { value: unknown; type: string }> };
+/** A uniform value as the shader props carry it: JSON-serializable. */
+type Json = string | number | boolean | null | Json[] | { [key: string]: Json };
+type ShaderProps = { source: string; uniforms: Record<string, { value: Json; type: string }> };
 
 // WebGL cannot run under happy-dom: replace the R3F canvas with a probe exposing the shader material's props.
 vi.mock('@react-three/fiber', async (importOriginal) => ({
-  ...(await importOriginal<typeof import('@react-three/fiber')>()),
+  ...(await importOriginal<typeof Fiber>()),
   Canvas: ({ className, children }: { className: string; children: ReactElement<ShaderProps> }) => (
     <div data-testid='r3f-canvas' className={className} data-source={children.props.source} data-uniforms={JSON.stringify(children.props.uniforms)} />
   ),
 }));
 
 const probe = () => screen.getByTestId('r3f-canvas');
-const uniforms = () => JSON.parse(probe().dataset.uniforms as string) as Record<string, { value: unknown }>;
+const uniforms = () => JSON.parse(probe().dataset.uniforms as string) as Record<string, { value: Json }>;
 
 describe('Aceternity/CanvasRevealEffect (vendored, unmodified)', () => {
   it('fills its container with a shader canvas and a bottom gradient by default', () => {

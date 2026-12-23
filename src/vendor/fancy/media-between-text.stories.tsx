@@ -5,8 +5,8 @@ import MediaBetweenText from './media-between-text';
 
 // An inline gradient keeps the story offline.
 const IMAGE =
-  'data:image/svg+xml;utf8,' +
-  encodeURIComponent("<svg xmlns='http://www.w3.org/2000/svg' width='200' height='120'><rect width='200' height='120' fill='#7c3aed'/></svg>");
+  `data:image/svg+xml;utf8,${
+  encodeURIComponent("<svg xmlns='http://www.w3.org/2000/svg' width='200' height='120'><rect width='200' height='120' fill='#7c3aed'/></svg>")}`;
 
 const meta: Meta<typeof MediaBetweenText> = {
   title: 'Fancy/MediaBetweenText',

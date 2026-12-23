@@ -2,7 +2,7 @@
 import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { describe, expect, it, vi } from 'vitest';
-import { MobileNav, NavBody, NavItems, Navbar } from './resizable-navbar';
+import { NavBody, NavItems, Navbar } from './resizable-navbar';
 
 describe('Aceternity/ResizableNavbar (vendored, unmodified)', () => {
   it('renders its nav items as links', () => {

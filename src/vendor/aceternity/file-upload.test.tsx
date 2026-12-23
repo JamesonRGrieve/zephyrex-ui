@@ -5,7 +5,8 @@ import { describe, expect, it, vi } from 'vitest';
 import { FileUpload } from './file-upload';
 
 describe('Aceternity/FileUpload (vendored, unmodified)', () => {
-  it('reports chosen files and lists them', async () => {
+  // userEvent.upload can pass 5 s on an overcommitted runner lane (gate at 3aab45c, 2026-12-23).
+  it('reports chosen files and lists them', { timeout: 30_000 }, async () => {
     const onChange = vi.fn();
     const { container } = render(<FileUpload onChange={onChange} />);
     const input = container.querySelector('input[type="file"]') as HTMLInputElement;

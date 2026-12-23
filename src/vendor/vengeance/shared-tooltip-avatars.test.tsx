@@ -37,7 +37,9 @@ describe('Vengeance UI/SharedTooltipAvatars (vendored, unmodified)', () => {
     fireEvent.mouseEnter(ada);
     fireEvent.mouseLeave(ada);
     fireEvent.mouseEnter(bo);
-    await new Promise((resolve) => setTimeout(resolve, 300));
+    await new Promise((resolve) => {
+      setTimeout(resolve, 300);
+    });
     expect(screen.getByRole('tooltip')).toBeInTheDocument();
     fireEvent.blur(bo);
     await waitFor(() => expect(screen.queryByRole('tooltip')).not.toBeInTheDocument());

@@ -28,7 +28,7 @@ describe('Cult UI/LogoCarousel (vendored, unmodified)', () => {
     expect(columns(container)).toHaveLength(2);
     expect(shownLogo(first)).toBe(APPLE);
     expect(shownLogo(second)).toBe(SUPABASE);
-    expect(first?.querySelector('svg')).toHaveClass('h-20', 'max-h-[80%]');
+    expect(first.querySelector('svg')).toHaveClass('h-20', 'max-h-[80%]');
   });
 
   it('builds as many columns as asked for', () => {

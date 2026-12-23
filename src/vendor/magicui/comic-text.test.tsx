@@ -1,6 +1,8 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 import { render, screen } from '@testing-library/react';
+import type { ComponentProps } from 'react';
 import { describe, expect, it, vi } from 'vitest';
+import { double } from '../../../tests/vendor-stubs';
 import { ComicText } from './comic-text';
 
 describe('Magic UI/ComicText (vendored, unmodified)', () => {
@@ -23,7 +25,8 @@ describe('Magic UI/ComicText (vendored, unmodified)', () => {
 
   it('throws when children is not a string', () => {
     const spy = vi.spyOn(console, 'error').mockImplementation(() => {});
-    expect(() => render(<ComicText>{42 as unknown as string}</ComicText>)).toThrow('children must be a string');
+    const notAString = double<ComponentProps<typeof ComicText>>({ children: 42 });
+    expect(() => render(<ComicText {...notAString} />)).toThrow('children must be a string');
     spy.mockRestore();
   });
 });

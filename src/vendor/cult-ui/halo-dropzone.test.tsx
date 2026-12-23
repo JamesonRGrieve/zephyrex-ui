@@ -72,7 +72,9 @@ describe('Cult UI/HaloDropzone (vendored, unmodified)', () => {
     expect(zone()).toHaveAttribute('aria-label', 'Got it: notes.txt');
     expect(await screen.findByText('Got it')).toBeInTheDocument();
     expect(screen.queryByRole('list')).toBeNull();
-    await new Promise((resolve) => setTimeout(resolve, 100));
+    await new Promise((resolve) => {
+      setTimeout(resolve, 100);
+    });
     expect(zone()).toHaveAttribute('aria-label', 'Got it: notes.txt');
     pick(container);
     expect(zone()).toHaveAttribute('aria-label', 'Got it: notes.txt');

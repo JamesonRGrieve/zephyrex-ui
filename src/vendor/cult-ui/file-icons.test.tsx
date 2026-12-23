@@ -8,8 +8,8 @@ describe('Cult UI/FileIcons (vendored, unmodified)', () => {
     for (const [name, Icon] of Object.entries(Icons)) {
       const { container, unmount } = render(<Icon className={`icon-${name}`} />);
       const svg = container.querySelector('svg');
-      expect(svg, name).not.toBeNull();
-      expect(svg, name).toHaveClass(`icon-${name}`);
+      expect(svg).not.toBeNull();
+      expect(svg).toHaveClass(`icon-${name}`);
       unmount();
     }
   });

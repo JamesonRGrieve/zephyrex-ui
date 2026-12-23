@@ -79,7 +79,7 @@ describe('Cult UI/AppleIPhone17Pro (vendored, unmodified)', () => {
     expect(screen.queryByText('Let You Go')).toBeNull();
   });
 
-  it('follows a controlled size and reports island taps instead of toggling', () => {
+  it('follows a controlled size and reports island taps instead of toggling', async () => {
     const onDynamicIslandTap = vi.fn();
     const { container, rerender } = render(<IPhone17ProMax dynamicIslandSize='large' onDynamicIslandTap={onDynamicIslandTap} />);
     expect(screen.getByText('The Move')).toBeInTheDocument();

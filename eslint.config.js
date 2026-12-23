@@ -302,7 +302,12 @@ const tsRules = {
 export default [
   {
     ignores: [
-      'src/vendor/',
+      // Vendored sources stay unmodified and are not linted; their tests and stories are ours and are.
+      'src/vendor/**/*.ts',
+      'src/vendor/**/*.tsx',
+      '!src/vendor/**/*.test.ts',
+      '!src/vendor/**/*.test.tsx',
+      '!src/vendor/**/*.stories.tsx',
       'dist/',
       'node_modules/',
       'storybook-static/',
@@ -406,5 +411,10 @@ export default [
       'vitest/no-conditional-in-test': 'warn',
       'vitest/no-conditional-expect': 'error',
     },
+  },
+  {
+    // tsconfig.json excludes src/vendor; this project includes the vendored sources with their tests and stories.
+    files: ['src/vendor/**/*.test.ts', 'src/vendor/**/*.test.tsx', 'src/vendor/**/*.stories.tsx'],
+    languageOptions: { parserOptions: { project: './tsconfig.vendor-tests-full.json' } },
   },
 ];

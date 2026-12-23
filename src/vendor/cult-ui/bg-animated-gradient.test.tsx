@@ -18,7 +18,9 @@ describe('Cult UI/GradientAnimation (vendored, unmodified)', () => {
   it('animates through the radial gradients it is given', async () => {
     const { container } = render(<GradientAnimation gradients={GRADIENTS} animationDuration={2} />);
     const layer = container.firstElementChild as HTMLElement;
-    await new Promise((resolve) => setTimeout(resolve, 50));
+    await new Promise((resolve) => {
+      setTimeout(resolve, 50);
+    });
     expect(layer.style.background).toContain('radial-gradient');
   });
 

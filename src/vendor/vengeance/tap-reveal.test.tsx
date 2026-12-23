@@ -64,7 +64,9 @@ describe('Vengeance UI/TapReveal (vendored, unmodified)', () => {
     expect(onClick).toHaveBeenCalledTimes(1);
     expect(onRevealedChange).toHaveBeenLastCalledWith(false);
     expect(card()).toHaveAttribute('data-state', 'sealed');
-    act(() => vi.advanceTimersByTime(16));
+    act(() => {
+      vi.advanceTimersByTime(16);
+    });
     expect(document.activeElement).toBe(card());
   });
 

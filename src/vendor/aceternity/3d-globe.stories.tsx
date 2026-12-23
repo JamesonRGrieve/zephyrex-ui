@@ -1,8 +1,8 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 // Storybook for the vendored Aceternity UI 3D Globe (MIT), unmodified.
 import type { Meta, StoryObj } from '@storybook/react';
-import { sampleImage } from './samples.fixture';
 import { Globe3D } from './3d-globe';
+import { sampleImage } from './samples.fixture';
 
 const meta: Meta<typeof Globe3D> = {
   title: 'Aceternity/Globe3D',

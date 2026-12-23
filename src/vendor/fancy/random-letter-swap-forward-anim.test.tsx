@@ -24,7 +24,9 @@ describe('Fancy/RandomLetterSwapForward (vendored, unmodified)', () => {
     expect(onClick).toHaveBeenCalledOnce();
     // The hover handler is debounced with a trailing call (100 ms) that upstream
     // never cancels on unmount; stay mounted until it has run.
-    await new Promise((resolve) => setTimeout(resolve, 150));
+    await new Promise((resolve) => {
+      setTimeout(resolve, 150);
+    });
   });
 
   it('merges a className onto the root', () => {

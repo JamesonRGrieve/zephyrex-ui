@@ -1,11 +1,17 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 import { act, fireEvent, render, renderHook, screen } from '@testing-library/react';
-import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, type MockInstance, vi } from 'vitest';
+import { double } from '../../../tests/vendor-stubs';
 import ThreeDPhotoCarousel, { useMediaQuery } from './three-d-carousel';
 
 describe('Cult UI/ThreeDPhotoCarousel (vendored, unmodified)', () => {
-  beforeEach(() => vi.spyOn(console, 'log').mockImplementation(() => undefined));
-  afterEach(() => vi.restoreAllMocks());
+  let log: MockInstance<typeof console.log>;
+  beforeEach(() => {
+    log = vi.spyOn(console, 'log').mockImplementation(() => undefined);
+  });
+  afterEach(() => {
+    vi.restoreAllMocks();
+  });
 
   it('lays fourteen photos around a cylinder', () => {
     render(<ThreeDPhotoCarousel />);
@@ -15,7 +21,7 @@ describe('Cult UI/ThreeDPhotoCarousel (vendored, unmodified)', () => {
     const face = images[1].parentElement as HTMLElement;
     expect(face.style.transform).toContain(`rotateY(${360 / 14}deg)`);
     expect(face.style.width).toBe('128.571429px');
-    expect(console.log).toHaveBeenCalledWith('Cards loaded:', expect.any(Array));
+    expect(log).toHaveBeenCalledWith('Cards loaded:', expect.any(Array));
   });
 
   it('opens a clicked photo in an overlay', () => {
@@ -34,14 +40,14 @@ describe('Cult UI/ThreeDPhotoCarousel (vendored, unmodified)', () => {
     let matches = false;
     vi.spyOn(window, 'matchMedia').mockImplementation(
       (query) =>
-        ({
+        double<MediaQueryList>({
           get matches() {
             return matches;
           },
           media: query,
           addEventListener: (_: string, fn: () => void) => listeners.push(fn),
           removeEventListener: vi.fn(),
-        }) as unknown as MediaQueryList,
+        }),
     );
     const { result } = renderHook(() => useMediaQuery('(max-width: 640px)'));
     expect(result.current).toBe(false);

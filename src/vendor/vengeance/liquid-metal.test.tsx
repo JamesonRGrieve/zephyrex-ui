@@ -1,11 +1,11 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
+import { LiquidMetal as LiquidMetalShader } from '@paper-design/shaders-react';
 import { fireEvent, render, screen } from '@testing-library/react';
 import { createRef } from 'react';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
-import { LiquidMetal as LiquidMetalShader } from '@paper-design/shaders-react';
 import { LiquidMetal, LiquidMetalButton } from './liquid-metal';
 
-vi.mock('@paper-design/shaders-react', () => import('../../../tests/paper-shaders-mock'));
+vi.mock('@paper-design/shaders-react', async () => import('../../../tests/paper-shaders-mock'));
 
 const shaderProps = () => vi.mocked(LiquidMetalShader).mock.lastCall?.[0] as Record<string, unknown>;
 

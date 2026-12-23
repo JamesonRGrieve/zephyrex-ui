@@ -1,8 +1,8 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 // Storybook for the vendored Cult UI SidePanel (MIT), unmodified.
 import type { Meta, StoryObj } from '@storybook/react';
-import { expect, userEvent, within } from 'storybook/test';
 import { useState } from 'react';
+import { expect, userEvent, within } from 'storybook/test';
 import { SidePanel } from './side-panel';
 
 function Demo({ initiallyOpen = false }: { initiallyOpen?: boolean }) {

@@ -1,8 +1,8 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 import { fireEvent, render, screen, waitFor } from '@testing-library/react';
-import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import createGlobe from 'cobe';
-import { restoreStubs, stubAnimationFrame, stubIntersectionObserver } from '../../../tests/vendor-stubs';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { double, restoreStubs, stubAnimationFrame, stubIntersectionObserver } from '../../../tests/vendor-stubs';
 import HeroDefault, {
   DefaultShowcaseGlobe,
   getShowcaseArcs,
@@ -19,7 +19,7 @@ const cobe = vi.hoisted(() => ({ update: vi.fn(), destroy: vi.fn(), theme: { res
 vi.mock('cobe', () => ({ default: vi.fn(() => ({ update: cobe.update, destroy: cobe.destroy })) }));
 vi.mock('next-themes', () => ({ useTheme: () => cobe.theme }));
 
-const lastOptions = () => vi.mocked(createGlobe).mock.calls.at(-1)?.[1] as unknown as Record<string, unknown>;
+const lastOptions = () => double<Record<string, unknown>>(vi.mocked(createGlobe).mock.calls.at(-1)?.[1] ?? {});
 
 describe('Cult UI/Globe (vendored, unmodified)', () => {
   beforeEach(() => {

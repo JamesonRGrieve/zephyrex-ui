@@ -15,7 +15,12 @@ const ProfileForm = () => {
   const form = useForm<z.infer<typeof SCHEMA>>({ resolver: zodResolver(SCHEMA), defaultValues: { username: '' } });
   return (
     <Form {...form}>
-      <form onSubmit={form.handleSubmit(() => undefined)} className='w-80 space-y-4'>
+      <form
+        onSubmit={(event) => {
+          void form.handleSubmit(() => undefined)(event);
+        }}
+        className='w-80 space-y-4'
+      >
         <FormField
           control={form.control}
           name='username'

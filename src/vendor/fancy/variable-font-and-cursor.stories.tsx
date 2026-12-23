@@ -1,10 +1,10 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 // Storybook for the vendored Fancy VariableFontAndCursor (MIT), unmodified.
 import type { Meta, StoryObj } from '@storybook/react';
-import { useRef } from 'react';
+import { type ComponentProps, useRef } from 'react';
 import VariableFontAndCursor from './variable-font-and-cursor';
 
-type Args = Omit<React.ComponentProps<typeof VariableFontAndCursor>, 'containerRef'>;
+type Args = Omit<ComponentProps<typeof VariableFontAndCursor>, 'containerRef'>;
 
 const Demo = (args: Args) => {
   const ref = useRef<HTMLDivElement>(null);

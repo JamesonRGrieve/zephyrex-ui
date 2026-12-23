@@ -14,18 +14,18 @@ vi.mock('lenis', () => ({
 }));
 
 describe('Vengeance UI/SmoothScroll (vendored, unmodified)', () => {
-  let frames: FrameRequestCallback[];
+  let queuedFrames: FrameRequestCallback[];
 
   beforeEach(() => {
     lenis.instances = 0;
     lenis.raf.mockClear();
     lenis.destroy.mockClear();
-    frames = [];
+    queuedFrames = [];
     vi.stubGlobal(
       'requestAnimationFrame',
       vi.fn((cb: FrameRequestCallback) => {
-        frames.push(cb);
-        return frames.length;
+        queuedFrames.push(cb);
+        return queuedFrames.length;
       }),
     );
   });
@@ -49,12 +49,12 @@ describe('Vengeance UI/SmoothScroll (vendored, unmodified)', () => {
 
   it('drives Lenis from a requestAnimationFrame loop', () => {
     render(<SmoothScroll>x</SmoothScroll>);
-    expect(frames).toHaveLength(1);
-    frames[0]?.(120);
+    expect(queuedFrames).toHaveLength(1);
+    queuedFrames[0]?.(120);
     expect(lenis.raf).toHaveBeenCalledWith(120);
     // each frame queues the next one
-    expect(frames).toHaveLength(2);
-    frames[1]?.(136);
+    expect(queuedFrames).toHaveLength(2);
+    queuedFrames[1]?.(136);
     expect(lenis.raf).toHaveBeenLastCalledWith(136);
   });
 

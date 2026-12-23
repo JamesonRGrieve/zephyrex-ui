@@ -1,15 +1,15 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 // Storybook for the vendored Cult UI PopoverForm (MIT), unmodified.
 import type { Meta, StoryObj } from '@storybook/react';
+import { type SyntheticEvent, useState } from 'react';
 import { expect, userEvent, within } from 'storybook/test';
-import { type FormEvent, useState } from 'react';
 import { PopoverForm, PopoverFormButton, PopoverFormSeparator } from './popover-form';
 
 function FeedbackDemo({ showCloseButton = false }: { showCloseButton?: boolean }) {
   const [open, setOpen] = useState(false);
   const [loading, setLoading] = useState(false);
   const [sent, setSent] = useState(false);
-  const submit = (event: FormEvent) => {
+  const submit = (event: SyntheticEvent) => {
     event.preventDefault();
     setLoading(true);
     setTimeout(() => {

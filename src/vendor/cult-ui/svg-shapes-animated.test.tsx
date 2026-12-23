@@ -2,8 +2,8 @@
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import { describeShapeSet, titlesOf } from '../../../tests/svg-shapes-spec';
 import { restoreStubs, stubIntersectionObserver } from '../../../tests/vendor-stubs';
-import * as animated from './svg-shapes-animated';
 import * as still from './svg-shapes';
+import * as animated from './svg-shapes-animated';
 
 describeShapeSet('Cult UI/SvgShapesAnimated', animated, 39);
 

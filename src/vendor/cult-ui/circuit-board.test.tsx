@@ -34,7 +34,7 @@ describe('Cult UI/CircuitBoard (vendored, unmodified)', () => {
     for (const id of ids(second)) {
       expect(firstIds).not.toContain(id);
     }
-    const references = [...(first?.querySelectorAll('[stroke^="url(#"], [fill^="url(#"]') ?? [])].map((node) =>
+    const references = [...first.querySelectorAll('[stroke^="url(#"], [fill^="url(#"]')].map((node) =>
       (node.getAttribute('stroke') ?? node.getAttribute('fill'))?.slice(5, -1),
     );
     expect(references.length).toBeGreaterThan(0);

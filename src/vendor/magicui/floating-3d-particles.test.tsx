@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 import { act, render } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { restoreStubs, stubAnimationFrame } from '../../../tests/vendor-stubs';
+import { double, restoreStubs, stubAnimationFrame } from '../../../tests/vendor-stubs';
 import { Floating3DParticles } from './floating-3d-particles';
 
 // A 2D context that records the fill colours and dots drawn in each frame.
@@ -18,12 +18,16 @@ function recordingContext() {
     },
   };
   vi.spyOn(HTMLCanvasElement.prototype, 'getContext').mockImplementation(
-    () => ctx as unknown as CanvasRenderingContext2D,
+    () => double<CanvasRenderingContext2D>(ctx),
   );
   return { ctx, fills };
 }
 
-const frame = () => act(() => vi.advanceTimersByTime(16));
+const frame = () => {
+  act(() => {
+    vi.advanceTimersByTime(16);
+  });
+};
 
 describe('Magic UI/Floating3DParticles (vendored, unmodified)', () => {
   beforeEach(() => {

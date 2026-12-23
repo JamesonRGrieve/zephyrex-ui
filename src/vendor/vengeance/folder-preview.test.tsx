@@ -6,7 +6,7 @@ import { FolderPreview, type FolderVariant } from './folder-preview';
 
 const imageVariants: FolderVariant[] = ['devi', 'rudras', 'ardra', 'shakti', 'kubera', 'hari', 'ravi'];
 const images = ['/a.png', '/b.png', '/c.png'];
-const srcs = (root: HTMLElement) => [...root.querySelectorAll('img')].map((img) => img.getAttribute('src')).sort();
+const srcs = (root: HTMLElement) => [...root.querySelectorAll('img')].map((img) => img.getAttribute('src') ?? '').sort();
 
 describe('Vengeance UI/FolderPreview (vendored, unmodified)', () => {
   it.each(imageVariants)('%s fans out every given image as a decorative preview', (variant) => {

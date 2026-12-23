@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 import { act, fireEvent, render, waitFor } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { restoreStubs, stubAnimationFrame, stubCanvas } from '../../../tests/vendor-stubs';
+import { double, restoreStubs, stubAnimationFrame, stubCanvas } from '../../../tests/vendor-stubs';
 import MemoGrid, { CanvasFractalGrid } from './canvas-fractal-grid';
 
 describe('Cult UI/CanvasFractalGrid (vendored, unmodified)', () => {
@@ -17,9 +17,11 @@ describe('Cult UI/CanvasFractalGrid (vendored, unmodified)', () => {
   it('fills the window with a dot canvas under noise and a pointer glow', async () => {
     // The grid clears `ctx.canvas`, so the shared stub context reports the canvas it belongs to.
     vi.spyOn(HTMLCanvasElement.prototype, 'getContext').mockImplementation(function (this: HTMLCanvasElement) {
-      return new Proxy(context, {
-        get: (target, key) => (key === 'canvas' ? this : Reflect.get(target, key)),
-      }) as unknown as CanvasRenderingContext2D;
+      return double<CanvasRenderingContext2D>(
+        new Proxy(context, {
+          get: (target, key) => (key === 'canvas' ? this : Reflect.get(target, key)),
+        }),
+      );
     });
     const { container } = render(<MemoGrid />);
     const canvas = container.querySelector('canvas') as HTMLCanvasElement;
@@ -35,7 +37,9 @@ describe('Cult UI/CanvasFractalGrid (vendored, unmodified)', () => {
   it('moves the glow to follow the pointer across the container', () => {
     vi.spyOn(HTMLElement.prototype, 'getBoundingClientRect').mockReturnValue({ left: 0, top: 0, width: 200, height: 100 } as DOMRect);
     const { container } = render(<CanvasFractalGrid />);
-    act(() => fireEvent.mouseMove(window, { clientX: 100, clientY: 25 }));
+    act(() => {
+      fireEvent.mouseMove(window, { clientX: 100, clientY: 25 });
+    });
     for (const glow of glows(container)) {
       expect(glow.style.left).toBe('50%');
       expect(glow.style.top).toBe('25%');

@@ -1,10 +1,10 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 // Storybook for the vendored Fancy TextCursorProximity (MIT), unmodified.
 import type { Meta, StoryObj } from '@storybook/react';
-import { useRef } from 'react';
+import { type ComponentProps, useRef } from 'react';
 import TextCursorProximity from './text-cursor-proximity';
 
-type Args = Omit<React.ComponentProps<typeof TextCursorProximity>, 'containerRef'>;
+type Args = Omit<ComponentProps<typeof TextCursorProximity>, 'containerRef'>;
 
 const Demo = (args: Args) => {
   const ref = useRef<HTMLDivElement>(null);

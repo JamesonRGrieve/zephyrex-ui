@@ -38,7 +38,7 @@ function NotePopover({ onSubmit = vi.fn() }: { onSubmit?: (note: string) => void
   );
 }
 
-const probeOpacity = (value: '0' | '1') =>
+const probeOpacity = async (value: '0' | '1') =>
   waitFor(() => expect((screen.getByText('probe') as HTMLElement).style.opacity).toBe(value));
 
 describe('Cult UI/Popover (vendored, unmodified)', () => {
@@ -68,7 +68,7 @@ describe('Cult UI/Popover (vendored, unmodified)', () => {
     fireEvent.mouseDown(screen.getByRole('textbox'));
     await probeOpacity('0');
     close();
-    await probeOpacity('1');
+    await waitFor(() => expect((screen.getByText('probe') as HTMLElement).style.opacity).toBe('1'));
   });
 
   it('lays out header, body and plain buttons', () => {

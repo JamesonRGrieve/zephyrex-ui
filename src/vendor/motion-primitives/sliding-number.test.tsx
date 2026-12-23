@@ -16,7 +16,7 @@ describe('Motion Primitives/SlidingNumber (vendored, unmodified)', () => {
 
   it('prefixes negative values with a minus sign', () => {
     const { container } = render(<SlidingNumber value={-3} />);
-    expect(container.textContent?.startsWith('-')).toBe(true);
+    expect(container.textContent.startsWith('-')).toBe(true);
   });
 
   it('renders a decimal separator for fractional values', () => {

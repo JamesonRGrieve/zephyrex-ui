@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 // Storybook for the vendored Magic UI Marquee (MIT), unmodified.
 import type { Meta, StoryObj } from '@storybook/react';
+import type { ReactNode } from 'react';
 import { Marquee } from './marquee';
 
 const meta: Meta<typeof Marquee> = {
@@ -19,7 +20,7 @@ export default meta;
 
 type Story = StoryObj<typeof Marquee>;
 
-const Pill = ({ children }: { children: React.ReactNode }) => (
+const Pill = ({ children }: { children: ReactNode }) => (
   <span className='rounded-full bg-primary px-4 py-2 text-sm font-medium text-primary-foreground'>{children}</span>
 );
 

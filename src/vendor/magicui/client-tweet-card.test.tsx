@@ -6,7 +6,7 @@ import { ClientTweetCard } from './client-tweet-card';
 import { SAMPLE_TWEET } from './tweet.fixture';
 
 vi.mock('react-tweet', async (importOriginal) => ({
-  ...(await importOriginal<typeof import('react-tweet')>()),
+  ...(await importOriginal<object>()),
   useTweet: vi.fn(),
 }));
 

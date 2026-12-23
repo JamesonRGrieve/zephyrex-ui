@@ -22,9 +22,9 @@ describe('Magic UI/SpinningText (vendored, unmodified)', () => {
   it('places letters around the circle with index, total and radius', () => {
     const { container } = render(<SpinningText radius={8}>ab</SpinningText>);
     const second = container.querySelectorAll<HTMLElement>('span[aria-hidden="true"]')[1];
-    expect(second?.style.getPropertyValue('--index')).toBe('1');
-    expect(second?.style.getPropertyValue('--total')).toBe('3');
-    expect(second?.style.getPropertyValue('--radius')).toBe('8');
+    expect(second.style.getPropertyValue('--index')).toBe('1');
+    expect(second.style.getPropertyValue('--total')).toBe('3');
+    expect(second.style.getPropertyValue('--radius')).toBe('8');
   });
 
   it('rejects children that are not strings', () => {

@@ -14,7 +14,7 @@ describe('Cult UI/FluidAIWorkloads (vendored, unmodified)', () => {
     expect(svg).toHaveAttribute('height', '195');
     expect(svg).toHaveClass('w-full');
     for (const part of ['defs', 'shadow-layer', 'left-card', 'connector', 'center-card', 'branch-lines', 'right-cards']) {
-      expect(slot(svg, `fluid-ai-workloads-${part}`), part).not.toBeNull();
+      expect(slot(svg, `fluid-ai-workloads-${part}`)).not.toBeNull();
     }
     const strokes = [...(slot(svg, 'fluid-ai-workloads-branch-lines') as Element).querySelectorAll('path')].map((p) => p.getAttribute('stroke'));
     expect(strokes).toEqual(expect.arrayContaining(['#52AEFF', '#E5484D', '#FFB224', '#45DEC4']));

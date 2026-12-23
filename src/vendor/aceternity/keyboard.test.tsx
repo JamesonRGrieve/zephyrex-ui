@@ -2,7 +2,7 @@
 import { fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import { restoreStubs, stubIntersectionObserver } from '../../../tests/vendor-stubs';
-import { Keyboard } from './keyboard';
+import { Keyboard as AceternityKeyboard } from './keyboard';
 
 beforeEach(() => {
   stubIntersectionObserver();
@@ -15,13 +15,13 @@ const escKey = () => screen.getAllByText('esc')[0].closest('button') as HTMLButt
 
 describe('Aceternity/Keyboard (vendored, unmodified)', () => {
   it('renders a full keypad of buttons', () => {
-    const { container } = render(<Keyboard className='kb-x' />);
+    const { container } = render(<AceternityKeyboard className='kb-x' />);
     expect(container.firstElementChild).toHaveClass('kb-x');
     expect(screen.getAllByRole('button').length).toBeGreaterThan(60);
   });
 
   it('presses and releases a key under the pointer', () => {
-    render(<Keyboard />);
+    render(<AceternityKeyboard />);
     fireEvent.mouseDown(escKey());
     expect(escKey()).toHaveClass('scale-[0.98]');
     fireEvent.mouseUp(escKey());
@@ -32,7 +32,7 @@ describe('Aceternity/Keyboard (vendored, unmodified)', () => {
   });
 
   it('previews the last physical key once in view, but not space', async () => {
-    render(<Keyboard showPreview />);
+    render(<AceternityKeyboard showPreview />);
     const before = screen.getAllByText('esc').length;
     await waitFor(() => {
       fireEvent.keyDown(document, { code: 'Escape' });

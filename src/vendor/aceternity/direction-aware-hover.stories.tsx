@@ -1,8 +1,8 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 // Storybook for the vendored Aceternity UI Direction Aware Hover (MIT), unmodified.
 import type { Meta, StoryObj } from '@storybook/react';
-import { sampleImage } from './samples.fixture';
 import { DirectionAwareHover } from './direction-aware-hover';
+import { sampleImage } from './samples.fixture';
 
 const meta: Meta<typeof DirectionAwareHover> = {
   title: 'Aceternity/DirectionAwareHover',

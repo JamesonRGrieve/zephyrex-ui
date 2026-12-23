@@ -1,15 +1,20 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 // Storybook for the vendored Cult UI MorphSurface (MIT), unmodified.
 import type { Meta, StoryObj } from '@storybook/react';
-import { expect, userEvent, within } from 'storybook/test';
 import { MessageSquare } from 'lucide-react';
+import { expect, userEvent, within } from 'storybook/test';
 import { MorphSurface } from './morph-surface';
 
 const meta: Meta<typeof MorphSurface> = {
   title: 'Cult UI/MorphSurface',
   component: MorphSurface,
   tags: ['autodocs'],
-  args: { onSubmit: async () => new Promise((resolve) => setTimeout(resolve, 300)) },
+  args: {
+    onSubmit: async () =>
+      new Promise((resolve) => {
+        setTimeout(resolve, 300);
+      }),
+  },
 };
 export default meta;
 type Story = StoryObj<typeof MorphSurface>;

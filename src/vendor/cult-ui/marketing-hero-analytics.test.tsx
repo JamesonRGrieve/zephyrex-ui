@@ -58,9 +58,9 @@ describe('Cult UI/MarketingHeroAnalytics (vendored, unmodified)', () => {
     expect(rows).toHaveLength(ANALYTICS_HERO_SOURCES.length);
     const [google, vercel] = rows;
     expect(google).toHaveTextContent(`google.com${(259_010).toLocaleString()}`);
-    expect((google?.firstElementChild as HTMLElement).style.width).toBe('100%');
-    expect(Number.parseFloat((vercel?.firstElementChild as HTMLElement).style.width)).toBeCloseTo((132_821 / 259_010) * 100);
-    expect(google?.querySelector('[data-slot="analytics-hero-icon-google"]')).not.toBeNull();
+    expect((google.firstElementChild as HTMLElement).style.width).toBe('100%');
+    expect(Number.parseFloat((vercel.firstElementChild as HTMLElement).style.width)).toBeCloseTo((132_821 / 259_010) * 100);
+    expect(google.querySelector('[data-slot="analytics-hero-icon-google"]')).not.toBeNull();
     expect(rows.at(-1)?.querySelector('[data-slot="analytics-hero-icon-github"]')).not.toBeNull();
   });
 

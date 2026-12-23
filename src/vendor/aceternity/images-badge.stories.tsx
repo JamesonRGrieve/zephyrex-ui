@@ -1,8 +1,8 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 // Storybook for the vendored Aceternity UI Images Badge (MIT), unmodified.
 import type { Meta, StoryObj } from '@storybook/react';
-import { SAMPLE_IMAGES } from './samples.fixture';
 import { ImagesBadge } from './images-badge';
+import { SAMPLE_IMAGES } from './samples.fixture';
 
 const meta: Meta<typeof ImagesBadge> = {
   title: 'Aceternity/ImagesBadge',

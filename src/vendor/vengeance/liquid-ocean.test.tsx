@@ -1,4 +1,5 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
+import type * as Fiber from '@react-three/fiber';
 import { act, render, screen } from '@testing-library/react';
 import type { ReactElement } from 'react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
@@ -7,7 +8,7 @@ import { LiquidOcean } from './liquid-ocean';
 
 // happy-dom has no WebGL: the Canvas stand-in records its own props and the scene props it was handed.
 vi.mock('@react-three/fiber', async (importOriginal) => ({
-  ...(await importOriginal<typeof import('@react-three/fiber')>()),
+  ...(await importOriginal<typeof Fiber>()),
   Canvas: ({
     frameloop,
     camera,
@@ -59,7 +60,9 @@ describe('Vengeance UI/LiquidOcean (vendored, unmodified)', () => {
     vi.useFakeTimers();
     stubIntersectionObserver();
     render(<LiquidOcean oceanFragments={40} />);
-    act(() => vi.advanceTimersByTime(0));
+    act(() => {
+      vi.advanceTimersByTime(0);
+    });
     expect(canvas()).toHaveAttribute('data-frameloop', 'always');
     expect(scene().oceanFragments).toBe(40);
   });

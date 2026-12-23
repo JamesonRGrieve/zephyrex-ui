@@ -1,4 +1,5 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
+import type * as Fiber from '@react-three/fiber';
 import { render, screen } from '@testing-library/react';
 import type { ReactNode } from 'react';
 import { describe, expect, it, vi } from 'vitest';
@@ -6,7 +7,7 @@ import { ModelViewer } from './model-viewer';
 
 // happy-dom has no WebGL: the Canvas stand-in records the camera and skips the scene.
 vi.mock('@react-three/fiber', async (importOriginal) => ({
-  ...(await importOriginal<typeof import('@react-three/fiber')>()),
+  ...(await importOriginal<typeof Fiber>()),
   Canvas: ({ camera }: { camera: { position: number[]; fov: number }; children: ReactNode }) => (
     <div data-testid='r3f-canvas' data-camera={JSON.stringify(camera)} />
   ),

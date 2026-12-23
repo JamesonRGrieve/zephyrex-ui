@@ -56,7 +56,7 @@ describe('Vengeance UI/AgentBentoGrid (vendored, unmodified)', () => {
     const set = vi.spyOn(globalThis, 'setInterval');
     const clear = vi.spyOn(globalThis, 'clearInterval');
     const { unmount } = render(<AgentBentoGrid />);
-    expect(set.mock.calls.map(([, ms]) => ms).sort()).toEqual([2000, 2000, 2400, 3000]);
+    expect(set.mock.calls.map(([, ms]) => ms).sort((a, b) => a - b)).toEqual([2000, 2000, 2400, 3000]);
     act(() => {
       vi.advanceTimersByTime(12_000);
     });

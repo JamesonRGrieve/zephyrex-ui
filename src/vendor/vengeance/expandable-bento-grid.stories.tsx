@@ -2,7 +2,7 @@
 // Storybook for the vendored Vengeance UI ExpandableBentoGrid (MIT), unmodified. Click a
 // card to expand it; Escape or a click outside closes it.
 import type { Meta, StoryObj } from '@storybook/react';
-import { Database, Lock, Search, Workflow } from 'lucide-react';
+import { Database, Lock as LockIcon, Search, Workflow } from 'lucide-react';
 import { expect, userEvent, within } from 'storybook/test';
 import ExpandableBentoGrid from './expandable-bento-grid';
 
@@ -42,7 +42,7 @@ const meta: Meta<typeof ExpandableBentoGrid> = {
         title: 'Security',
         subtitle: 'SSO and audit logs',
         description: 'Every access is recorded.',
-        icon: <Lock className='size-6' />,
+        icon: <LockIcon className='size-6' />,
         content: <p>Bring your identity provider; export the audit log any time.</p>,
       },
     ],

@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 import { render } from '@testing-library/react';
+import type * as THREE from 'three';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { BackgroundCubesGrid } from './background-cubes-grid';
 
@@ -7,7 +8,7 @@ import { BackgroundCubesGrid } from './background-cubes-grid';
 // recorders that accept any call, so the component's own scene setup and teardown still run.
 const gpu = vi.hoisted(() => {
   const calls: string[] = [];
-  const recorder = (name: string): unknown =>
+  const recorder = (name: string): object =>
     new Proxy(
       {},
       {
@@ -34,7 +35,7 @@ const gpu = vi.hoisted(() => {
   return { calls, ctor };
 });
 
-vi.mock('three', async (importOriginal) => ({ ...(await importOriginal<typeof import('three')>()), WebGLRenderer: gpu.ctor('renderer') }));
+vi.mock('three', async (importOriginal) => ({ ...(await importOriginal<typeof THREE>()), WebGLRenderer: gpu.ctor('renderer') }));
 vi.mock('three/examples/jsm/postprocessing/EffectComposer.js', () => ({ EffectComposer: gpu.ctor('composer') }));
 vi.mock('three/examples/jsm/postprocessing/RenderPass.js', () => ({ RenderPass: gpu.ctor('renderPass') }));
 vi.mock('three/examples/jsm/postprocessing/ShaderPass.js', () => ({ ShaderPass: gpu.ctor('shaderPass') }));

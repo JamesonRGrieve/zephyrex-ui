@@ -1,8 +1,8 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 // Storybook for the vendored Aceternity UI Liquid Glass (MIT), unmodified.
 import type { Meta, StoryObj } from '@storybook/react';
-import { sampleImage } from './samples.fixture';
 import { LiquidGlass } from './liquid-glass';
+import { sampleImage } from './samples.fixture';
 
 const meta: Meta<typeof LiquidGlass> = {
   title: 'Aceternity/LiquidGlass',

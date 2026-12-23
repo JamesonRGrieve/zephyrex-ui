@@ -2,11 +2,11 @@
 // Storybook for the vendored Aceternity UI Keyboard (MIT), unmodified.
 import type { Meta, StoryObj } from '@storybook/react';
 import { expect, userEvent, within } from 'storybook/test';
-import { Keyboard } from './keyboard';
+import { Keyboard as AceternityKeyboard } from './keyboard';
 
-const meta: Meta<typeof Keyboard> = { title: 'Aceternity/Keyboard', component: Keyboard, tags: ['autodocs'] };
+const meta: Meta<typeof AceternityKeyboard> = { title: 'Aceternity/Keyboard', component: AceternityKeyboard, tags: ['autodocs'] };
 export default meta;
-type Story = StoryObj<typeof Keyboard>;
+type Story = StoryObj<typeof AceternityKeyboard>;
 
 export const Default: Story = {};
 export const WithPreview: Story = {

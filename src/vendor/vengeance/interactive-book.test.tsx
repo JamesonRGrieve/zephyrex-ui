@@ -12,7 +12,7 @@ const pages = [
 const leaves = (container: HTMLElement) => [...container.querySelectorAll<HTMLElement>('.origin-left.border-neutral-100')];
 const turned = (leaf: HTMLElement | undefined) => (leaf?.style.transform ?? '').includes('rotateY(-180deg)');
 // Upstream's close button is icon-only, without an accessible name.
-const closeButton = () => screen.getAllByRole('button').find((b) => !b.textContent?.includes('Read Again'));
+const closeButton = () => screen.getAllByRole('button').find((b) => !b.textContent.includes('Read Again'));
 
 const openBook = () => fireEvent.click(screen.getByText('Click to Open'));
 

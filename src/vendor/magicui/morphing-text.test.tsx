@@ -7,8 +7,8 @@ describe('Magic UI/MorphingText (vendored, unmodified)', () => {
   it('writes the current and next text into its two layers', () => {
     const { container } = render(<MorphingText texts={['one', 'two', 'three']} />);
     const [first, second] = [...container.querySelectorAll('span')];
-    expect(first?.textContent).toBe('one');
-    expect(second?.textContent).toBe('two');
+    expect(first.textContent).toBe('one');
+    expect(second.textContent).toBe('two');
   });
 
   it('ships the threshold svg filter it relies on', () => {

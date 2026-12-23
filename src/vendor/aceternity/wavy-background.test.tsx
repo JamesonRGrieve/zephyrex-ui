@@ -1,6 +1,5 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 import { render, screen } from '@testing-library/react';
-
 import {afterAll, beforeAll, describe, expect, it} from 'vitest';
 import { restoreStubs, stubCanvas } from '../../../tests/vendor-stubs';
 import { WavyBackground } from './wavy-background';

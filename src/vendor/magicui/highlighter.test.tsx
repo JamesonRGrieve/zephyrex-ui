@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 import { render, screen } from '@testing-library/react';
-import { describe, expect, it, vi } from 'vitest';
 import { annotate } from 'rough-notation';
+import { describe, expect, it, vi } from 'vitest';
 import { Highlighter } from './highlighter';
 
 // rough-notation draws onto measured SVG geometry that happy-dom cannot provide,

@@ -13,7 +13,11 @@ const NameForm = ({ onValid }: { onValid: (v: { name: string }) => void }) => {
   const form = useForm<{ name: string }>({ resolver: zodResolver(SCHEMA), defaultValues: { name: '' } });
   return (
     <Form {...form}>
-      <form onSubmit={form.handleSubmit(onValid)}>
+      <form
+        onSubmit={(event) => {
+          void form.handleSubmit(onValid)(event);
+        }}
+      >
         <FormField
           control={form.control}
           name='name'

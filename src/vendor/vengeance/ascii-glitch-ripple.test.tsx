@@ -39,15 +39,19 @@ describe('Vengeance UI/AsciiGlitchRipple (vendored, unmodified)', () => {
     expect(el).toHaveClass('as');
     expect(el.style.width).toBe('110px');
 
-    act(() => vi.advanceTimersByTime(100));
-    const scrambled = el.textContent ?? '';
+    act(() => {
+      vi.advanceTimersByTime(100);
+    });
+    const scrambled = el.textContent;
     expect(scrambled).not.toBe(TEXT);
     expect(scrambled).toHaveLength(TEXT.length);
     expect(scrambled[5]).toBe(' ');
     // the wave starts at the pointer: the first glyph is replaced first
     expect(scrambled[0]).not.toBe('H');
 
-    act(() => vi.advanceTimersByTime(1000));
+    act(() => {
+      vi.advanceTimersByTime(1000);
+    });
     expect(el.textContent).toBe(TEXT);
     expect(el).not.toHaveClass('as');
     expect(el.style.width).toBe('');
@@ -62,8 +66,10 @@ describe('Vengeance UI/AsciiGlitchRipple (vendored, unmodified)', () => {
     );
     let el = sized(screen.getByText(TEXT));
     fireEvent.mouseEnter(el, { clientX: 0 });
-    act(() => vi.advanceTimersByTime(400));
-    expect(el.textContent?.[5]).toBe('#');
+    act(() => {
+      vi.advanceTimersByTime(400);
+    });
+    expect(el.textContent[5]).toBe('#');
     unmount();
 
     render(
@@ -73,21 +79,27 @@ describe('Vengeance UI/AsciiGlitchRipple (vendored, unmodified)', () => {
     );
     el = sized(screen.getByText(TEXT));
     fireEvent.mouseEnter(el, { clientX: 0 });
-    act(() => vi.advanceTimersByTime(400));
-    expect(el.textContent?.[5]).toBe(' ');
-    expect(el.textContent?.[4]).toBe('#');
+    act(() => {
+      vi.advanceTimersByTime(400);
+    });
+    expect(el.textContent[5]).toBe(' ');
+    expect(el.textContent[4]).toBe('#');
   });
 
   it('stops scheduling frames once unmounted mid-ripple', () => {
     const { unmount } = render(<AsciiGlitchRipple as='span'>{TEXT}</AsciiGlitchRipple>);
     const el = sized(screen.getByText(TEXT));
     fireEvent.mouseEnter(el, { clientX: 0 });
-    act(() => vi.advanceTimersByTime(100));
+    act(() => {
+      vi.advanceTimersByTime(100);
+    });
     const frozen = el.textContent;
     expect(frozen).not.toBe(TEXT);
     unmount();
     // a surviving frame loop would keep scrambling, then restore the text once the wave ends
-    act(() => vi.advanceTimersByTime(2000));
+    act(() => {
+      vi.advanceTimersByTime(2000);
+    });
     expect(el.textContent).toBe(frozen);
   });
 });

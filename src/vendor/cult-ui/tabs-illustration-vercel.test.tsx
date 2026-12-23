@@ -41,7 +41,7 @@ describe('Cult UI/TabsIllustrationVercel (vendored, unmodified)', () => {
   it('types the text answer two characters per tick, with a cursor while typing', () => {
     const { container } = render(<GenerateAnything />);
     advance(160);
-    const answer = [...container.querySelectorAll('p')].find((p) => p.textContent?.startsWith('Vercel'));
+    const answer = [...container.querySelectorAll('p')].find((p) => p.textContent.startsWith('Vercel'));
     expect(answer?.firstChild?.textContent).toBe('Vercel is a cloud pl');
     expect(answer?.querySelector('span')).not.toBeNull();
     // The whole answer is typed in about 3.4 s, before the tab moves on at 6 s.

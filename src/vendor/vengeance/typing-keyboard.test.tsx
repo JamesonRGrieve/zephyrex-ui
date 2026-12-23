@@ -26,16 +26,24 @@ describe('Vengeance UI/TypingKeyboard (vendored, unmodified)', () => {
   it('types the text after a 1.5s pause, pressing the matching key for 80ms', () => {
     const { container } = render(<TypingKeyboard autoTypeText='AB ' typingSpeed={STEADY} />);
     const screen = screenOf(container);
-    act(() => vi.advanceTimersByTime(1499));
+    act(() => {
+      vi.advanceTimersByTime(1499);
+    });
     expect(screen.textContent).toBe('');
-    act(() => vi.advanceTimersByTime(1));
+    act(() => {
+      vi.advanceTimersByTime(1);
+    });
     expect(screen.textContent).toBe('A');
     // A is keycode 65, the 30th key (index 29)
     expect(keys(container)[29]).toHaveClass('tk-key--down');
-    act(() => vi.advanceTimersByTime(10));
+    act(() => {
+      vi.advanceTimersByTime(10);
+    });
     expect(screen.textContent).toBe('AB');
     expect(keys(container)[45]).toHaveClass('tk-key--down');
-    act(() => vi.advanceTimersByTime(80));
+    act(() => {
+      vi.advanceTimersByTime(80);
+    });
     expect(keys(container)[29]).not.toHaveClass('tk-key--down');
     expect(screen.textContent).toBe('AB ');
     expect(keys(container)[56]).toHaveClass('tk-key--down');
@@ -44,11 +52,17 @@ describe('Vengeance UI/TypingKeyboard (vendored, unmodified)', () => {
   it('clears the screen two seconds after finishing, then types again', () => {
     const { container } = render(<TypingKeyboard autoTypeText='HI' typingSpeed={STEADY} />);
     const screen = screenOf(container);
-    act(() => vi.advanceTimersByTime(1510));
+    act(() => {
+      vi.advanceTimersByTime(1510);
+    });
     expect(screen.textContent).toBe('HI');
-    act(() => vi.advanceTimersByTime(2000));
+    act(() => {
+      vi.advanceTimersByTime(2000);
+    });
     expect(screen.textContent).toBe('');
-    act(() => vi.advanceTimersByTime(1000));
+    act(() => {
+      vi.advanceTimersByTime(1000);
+    });
     expect(screen.textContent).toBe('H');
   });
 
@@ -64,9 +78,13 @@ describe('Vengeance UI/TypingKeyboard (vendored, unmodified)', () => {
     const { container, unmount } = render(<TypingKeyboard autoTypeText='AB' typingSpeed={SLOW} />);
     const screen = screenOf(container);
     // A is typed at 1.5s and released at 1.58s; B would follow at 1.7s
-    act(() => vi.advanceTimersByTime(1580));
+    act(() => {
+      vi.advanceTimersByTime(1580);
+    });
     unmount();
-    act(() => vi.advanceTimersByTime(5000));
+    act(() => {
+      vi.advanceTimersByTime(5000);
+    });
     expect(screen.textContent).toBe('A');
   });
 });

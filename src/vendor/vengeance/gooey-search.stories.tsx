@@ -29,7 +29,9 @@ export const Default: Story = {};
 export const RemoteSource: Story = {
   args: {
     onSearch: async (query: string) => {
-      await new Promise((resolve) => setTimeout(resolve, 600));
+      await new Promise((resolve) => {
+        setTimeout(resolve, 600);
+      });
       return [`${query} in docs`, `${query} in components`, `${query} in blocks`];
     },
   },

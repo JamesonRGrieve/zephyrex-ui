@@ -4,7 +4,7 @@ import { describe, expect, it } from 'vitest';
 import { TextAnimate } from './text-animate';
 
 const segments = (container: HTMLElement): string[] =>
-  [...container.querySelectorAll('[aria-hidden="true"]')].map((el) => el.textContent ?? '');
+  [...container.querySelectorAll('[aria-hidden="true"]')].map((el) => el.textContent);
 
 describe('Magic UI/TextAnimate (vendored, unmodified)', () => {
   it('labels the element with the full text and keeps a screen-reader copy', () => {

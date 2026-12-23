@@ -27,13 +27,18 @@ export default meta;
 
 type Story = StoryObj<typeof Dock>;
 
-const icons = [HomeIcon, UserIcon, MailIcon, SettingsIcon];
+const icons = [
+  ['home', HomeIcon],
+  ['user', UserIcon],
+  ['mail', MailIcon],
+  ['settings', SettingsIcon],
+] as const;
 
 export const Default: Story = {
   render: (args) => (
     <Dock {...args}>
-      {icons.map((Icon, i) => (
-        <DockIcon key={i}>
+      {icons.map(([name, Icon]) => (
+        <DockIcon key={name}>
           <Icon className='size-full text-foreground' />
         </DockIcon>
       ))}

@@ -37,7 +37,9 @@ describe('Magic UI/Dither (vendored, unmodified)', () => {
   it('falls back to a CSS dot screen in its colour when WebGL2 is unavailable', () => {
     stubIntersectionObserver();
     const { container } = render(<Dither colors='#ff0000' dotSize={2} intensity={0.5} style={{ color: 'red' }} />);
-    act(() => vi.advanceTimersByTime(0));
+    act(() => {
+      vi.advanceTimersByTime(0);
+    });
     const el = field(container);
     expect(el).toHaveAttribute('data-state', 'fallback');
     expect(el.getAttribute('style')).toContain('#ff0000');
@@ -50,17 +52,21 @@ describe('Magic UI/Dither (vendored, unmodified)', () => {
   it('paints a palette pattern fallback over its own ground colour', () => {
     stubIntersectionObserver();
     const { container } = render(<Dither pattern='sunset' />);
-    act(() => vi.advanceTimersByTime(0));
+    act(() => {
+      vi.advanceTimersByTime(0);
+    });
     const el = field(container);
     expect(el).toHaveAttribute('data-state', 'fallback');
     expect(el.style.backgroundColor).not.toBe('');
-    expect(el.style.maskImage ?? '').toBe('');
+    expect(el.style.maskImage).toBe('');
   });
 
   it('caps the fallback opacity at full', () => {
     stubIntersectionObserver();
     const { container } = render(<Dither intensity={3} />);
-    act(() => vi.advanceTimersByTime(0));
+    act(() => {
+      vi.advanceTimersByTime(0);
+    });
     expect(field(container).style.opacity).toBe('1');
   });
 });

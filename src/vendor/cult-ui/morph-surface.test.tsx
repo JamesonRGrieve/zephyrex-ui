@@ -112,7 +112,12 @@ describe('Cult UI/MorphSurface (vendored, unmodified)', () => {
         )}
         renderContent={({ onSubmit: send, onClose }) => (
           <>
-            <button type='button' onClick={() => send(new FormData())}>
+            <button
+              type='button'
+              onClick={() => {
+                void send(new FormData());
+              }}
+            >
               Send custom
             </button>
             <button type='button' onClick={onClose}>

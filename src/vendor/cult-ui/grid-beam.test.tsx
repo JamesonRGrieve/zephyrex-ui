@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 import { act, render, renderHook, screen, waitFor } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { restoreStubs, stubAnimationFrame, stubCanvas, stubResizeObserver } from '../../../tests/vendor-stubs';
+import { double, restoreStubs, stubAnimationFrame, stubCanvas, stubResizeObserver } from '../../../tests/vendor-stubs';
 import { GridBeam, GridBeamDividers, PALETTES, resolveGridBeamPalette, useGridBeam } from './grid-beam';
 
 describe('Cult UI/GridBeam (vendored, unmodified)', () => {
@@ -56,7 +56,13 @@ describe('Cult UI/GridBeam (vendored, unmodified)', () => {
 
   it('follows the system colour scheme when the theme is auto', () => {
     vi.spyOn(window, 'matchMedia').mockImplementation(
-      (query) => ({ matches: query.includes('dark'), media: query, addEventListener: vi.fn(), removeEventListener: vi.fn() }) as unknown as MediaQueryList,
+      (query) =>
+        double<MediaQueryList>({
+          matches: query.includes('dark'),
+          media: query,
+          addEventListener: vi.fn(),
+          removeEventListener: vi.fn(),
+        }),
     );
     const { result } = renderHook(() => useGridBeam({ theme: 'auto', colorVariant: 'ocean' }));
     expect(result.current.resolvedScheme).toBe('dark');

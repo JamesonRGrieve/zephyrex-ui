@@ -34,7 +34,9 @@ describe('Aceternity/GlowingEffect (vendored, unmodified)', () => {
     move(100, 100);
     await vi.waitFor(() => expect(layer.style.getPropertyValue('--active')).toBe('0'));
     move(500, 500);
-    await new Promise((resolve) => setTimeout(resolve, 40));
+    await new Promise((resolve) => {
+      setTimeout(resolve, 40);
+    });
     expect(layer.style.getPropertyValue('--active')).toBe('0');
   });
 });

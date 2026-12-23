@@ -4,7 +4,7 @@ import type { Meta, StoryObj } from '@storybook/react';
 import BoxCarousel from './box-carousel';
 
 const tile = (color: string): string =>
-  'data:image/svg+xml;utf8,' + encodeURIComponent(`<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200'><rect width='200' height='200' fill='${color}'/></svg>`);
+  `data:image/svg+xml;utf8,${encodeURIComponent(`<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200'><rect width='200' height='200' fill='${color}'/></svg>`)}`;
 
 const ITEMS = ['#7c3aed', '#ec4899', '#f59e0b', '#10b981'].map((c, i) => ({ id: String(i + 1), type: 'image' as const, src: tile(c), alt: `Tile ${i + 1}` }));
 

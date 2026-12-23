@@ -1,8 +1,8 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 // Storybook for the vendored Aceternity UI ASCII Art (MIT), unmodified.
 import type { Meta, StoryObj } from '@storybook/react';
-import { sampleImage } from './samples.fixture';
 import { AsciiArt, AsciiArtStatic } from './ascii-art';
+import { sampleImage } from './samples.fixture';
 
 const meta: Meta<typeof AsciiArt> = {
   title: 'Aceternity/AsciiArt',

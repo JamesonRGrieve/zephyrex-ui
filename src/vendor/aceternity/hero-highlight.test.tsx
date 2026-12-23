@@ -1,15 +1,14 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 import { render, screen } from '@testing-library/react';
-
 import { describe, expect, it } from 'vitest';
-import { HeroHighlight, Highlight } from './hero-highlight';
+import { HeroHighlight, Highlight as TextHighlight } from './hero-highlight';
 
 describe('Aceternity/HeroHighlight (vendored, unmodified)', () => {
   it('renders highlighted text inside the dotted hero', () => {
     render(
       <HeroHighlight containerClassName='hh-x'>
         <p>
-          plain <Highlight className='mark-x'>marked</Highlight>
+          plain <TextHighlight className='mark-x'>marked</TextHighlight>
         </p>
       </HeroHighlight>,
     );

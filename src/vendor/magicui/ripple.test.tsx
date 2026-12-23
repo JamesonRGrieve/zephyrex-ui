@@ -18,8 +18,8 @@ describe('Magic UI/Ripple (vendored, unmodified)', () => {
   it('fades each successive circle', () => {
     const { container } = render(<Ripple numCircles={2} mainCircleOpacity={0.5} />);
     const [first, second] = [...container.querySelectorAll<HTMLElement>('.animate-ripple')];
-    expect(Number(first?.style.opacity)).toBeCloseTo(0.5);
-    expect(Number(second?.style.opacity)).toBeCloseTo(0.47);
+    expect(Number(first.style.opacity)).toBeCloseTo(0.5);
+    expect(Number(second.style.opacity)).toBeCloseTo(0.47);
   });
 
   it('is a non-interactive overlay that accepts a className and props', () => {

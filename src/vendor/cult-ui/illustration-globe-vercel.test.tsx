@@ -50,19 +50,19 @@ describe('Cult UI/IllustrationGlobeVercel (vendored, unmodified)', () => {
       />,
     );
     const [triangle, custom, dot] = [...markers(container)];
-    expect(triangle?.querySelector('path')).toHaveAttribute('d', 'M8 1L15 14H1L8 1Z');
-    expect(custom?.querySelector('path')).toHaveAttribute('d', 'M0 0H4V4Z');
-    expect(dot?.querySelector('path')).toBeNull();
-    expect(dot?.querySelector('circle[r="8"]')).not.toBeNull();
+    expect(triangle.querySelector('path')).toHaveAttribute('d', 'M8 1L15 14H1L8 1Z');
+    expect(custom.querySelector('path')).toHaveAttribute('d', 'M0 0H4V4Z');
+    expect(dot.querySelector('path')).toBeNull();
+    expect(dot.querySelector('circle[r="8"]')).not.toBeNull();
   });
 
   it('lets the demo switch status, node icons and accent colour', () => {
     const { container } = render(<DemoDefault />);
     expect(DemoDefault).toBe(DemoGlobeVercel);
     expect(container.querySelector('[data-slot="deploy-globe-controls"]')).not.toBeNull();
-    expect(markers(container)[0]?.querySelector('path')).toHaveAttribute('d', 'M8 1L15 14H1L8 1Z');
+    expect(markers(container)[0].querySelector('path')).toHaveAttribute('d', 'M8 1L15 14H1L8 1Z');
     fireEvent.click(screen.getByRole('button', { name: 'Dots' }));
-    expect(markers(container)[0]?.querySelector('path')).toBeNull();
+    expect(markers(container)[0].querySelector('path')).toBeNull();
     fireEvent.click(screen.getByRole('button', { name: 'error' }));
     expect(screen.getByText('failed')).toBeInTheDocument();
     fireEvent.click(screen.getByRole('button', { name: 'deploying' }));

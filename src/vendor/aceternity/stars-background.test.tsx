@@ -2,6 +2,7 @@
 import { render } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { restoreStubs, stubAnimationFrame, stubCanvas } from '../../../tests/vendor-stubs';
+import { StarsBackground } from './stars-background';
 
 /** One shared 2D context whose clearRect the test can watch. */
 function watchedContext(): ReturnType<typeof vi.fn> {
@@ -10,7 +11,6 @@ function watchedContext(): ReturnType<typeof vi.fn> {
   vi.spyOn(HTMLCanvasElement.prototype, 'getContext').mockReturnValue(ctx as CanvasRenderingContext2D);
   return clearRect;
 }
-import { StarsBackground } from './stars-background';
 
 beforeEach(() => {
   stubCanvas();

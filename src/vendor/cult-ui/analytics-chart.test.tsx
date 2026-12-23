@@ -70,9 +70,9 @@ describe('Cult UI/AnalyticsChart (vendored, unmodified)', () => {
       />,
     );
     const [tip] = tooltips();
-    expect(tip?.style.left).toBe('10px');
-    expect(tip?.style.opacity).toBe('0');
-    expect(tip?.style.zIndex).toBe('10');
+    expect(tip.style.left).toBe('10px');
+    expect(tip.style.opacity).toBe('0');
+    expect(tip.style.zIndex).toBe('10');
     expect(tip).toHaveTextContent('5 hits');
   });
 });

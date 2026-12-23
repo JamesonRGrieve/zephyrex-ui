@@ -3,6 +3,12 @@
 // components' behaviour tests. Real rendering is validated in Storybook.
 import { type Mock, vi } from 'vitest';
 
+/**
+ * A test double: an object that implements only the members the code under test reads, typed as the full
+ * interface it stands in for (a MediaQueryList, a 2D context, a Window). The one named place such a cast is made.
+ */
+export const double = <T extends object>(members: object): T => members as T;
+
 /** What any context method returns: enough to pass for ImageData, TextMetrics or a CanvasGradient. */
 const imageDataLike = () => ({ data: new Uint8ClampedArray(4), width: 1, height: 1, addColorStop: () => undefined });
 

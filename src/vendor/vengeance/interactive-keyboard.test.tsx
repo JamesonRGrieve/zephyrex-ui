@@ -57,7 +57,7 @@ describe('Vengeance UI/InteractiveKeyboard (vendored, unmodified)', () => {
     fireEvent.pointerEnter(board(container));
     fireEvent.keyDown(window, { code: 'ShiftRight' });
     const shifts = screen.getAllByText('shift').map((s) => s.closest('button'));
-    expect(shifts.every((b) => b?.hasAttribute('data-pressed'))).toBe(true);
+    expect(shifts.every((b) => b?.hasAttribute('data-pressed') === true)).toBe(true);
   });
 
   it('stops the page scrolling for navigation keys while hovered', () => {

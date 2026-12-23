@@ -16,7 +16,7 @@ describe('Cult UI/GatewaySvgIllustration (vendored, unmodified)', () => {
     expect(svg.querySelectorAll('[data-slot="gateway-overhead-settings-icon"]')).toHaveLength(2);
     expect(slot(svg, 'gateway-overhead-center-icon')).not.toBeNull();
     for (const line of ['left', 'center', 'right', 'bottom']) {
-      expect(slot(svg, `gateway-overhead-${line}-line`), line).not.toBeNull();
+      expect(slot(svg, `gateway-overhead-${line}-line`)).not.toBeNull();
     }
   });
 

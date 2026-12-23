@@ -5,10 +5,10 @@ import { PixelImage } from './pixel-image';
 
 // An inline gradient keeps the story offline.
 const SAMPLE =
-  'data:image/svg+xml;utf8,' +
+  `data:image/svg+xml;utf8,${
   encodeURIComponent(
     "<svg xmlns='http://www.w3.org/2000/svg' width='400' height='400'><defs><linearGradient id='g' x1='0' y1='0' x2='1' y2='1'><stop offset='0' stop-color='#7c3aed'/><stop offset='1' stop-color='#f59e0b'/></linearGradient></defs><rect width='400' height='400' fill='url(#g)'/></svg>",
-  );
+  )}`;
 
 const meta: Meta<typeof PixelImage> = {
   title: 'Magic UI/PixelImage',

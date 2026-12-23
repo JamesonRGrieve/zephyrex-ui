@@ -47,17 +47,23 @@ describe('Cult UI/Dock (vendored, unmodified)', () => {
   it('opens a card on click, showing its open icon and indicator', async () => {
     const { container } = renderDock();
     const [first] = screen.getAllByRole('button');
-    act(() => fireEvent.click(first as HTMLElement));
+    act(() => {
+      fireEvent.click(first as HTMLElement);
+    });
     expect(await screen.findByText('open icon')).toBeInTheDocument();
     expect(container.querySelector('.h-1\\.5.w-1\\.5')).not.toBeNull();
-    act(() => fireEvent.click(first as HTMLElement));
+    act(() => {
+      fireEvent.click(first as HTMLElement);
+    });
     await waitFor(() => expect(screen.queryByText('open icon')).toBeNull());
   });
 
   it('exposes pointer coordinates as motion values', async () => {
     const { result } = renderHook(() => useMousePosition());
     expect(result.current.x.get()).toBe(0);
-    act(() => fireEvent.mouseMove(window, { clientX: 40, clientY: 30 }));
+    act(() => {
+      fireEvent.mouseMove(window, { clientX: 40, clientY: 30 });
+    });
     await waitFor(() => expect(result.current.x.get()).toBe(40));
     expect(result.current.y.get()).toBe(30);
   });

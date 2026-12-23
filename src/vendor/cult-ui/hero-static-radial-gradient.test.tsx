@@ -4,7 +4,7 @@ import { vi } from 'vitest';
 import { describeHeroShader } from '../../../tests/hero-shader-spec';
 import * as hero from './hero-static-radial-gradient';
 
-vi.mock('@paper-design/shaders-react', () => import('../../../tests/paper-shaders-mock'));
+vi.mock('@paper-design/shaders-react', async () => import('../../../tests/paper-shaders-mock'));
 
 describeHeroShader({
   title: 'Cult UI/HeroStaticRadialGradient',

@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
-import { createRef } from 'react';
 import { fireEvent, render, screen } from '@testing-library/react';
+import { createRef } from 'react';
 import { describe, expect, it, vi } from 'vitest';
 import { ImageCollage } from './image-collage';
 
@@ -10,7 +10,7 @@ const images = [
   { src: '/c.jpg', x: 40, y: 6, rotate: 10 },
 ];
 
-const frames = () => screen.getAllByRole('img').map((img) => img.parentElement as HTMLElement);
+const photoFrames = () => screen.getAllByRole('img').map((img) => img.parentElement as HTMLElement);
 
 describe('Vengeance UI/ImageCollage (vendored, unmodified)', () => {
   it('renders the prompt and one framed image each, with fallback alt text', () => {
@@ -21,8 +21,8 @@ describe('Vengeance UI/ImageCollage (vendored, unmodified)', () => {
       'Collage image 1',
       'Collage image 2',
     ]);
-    expect(frames()[0]).toHaveClass('rounded-lg', 'shadow-lg');
-    expect(frames()[0]?.parentElement).toHaveClass('gap-2');
+    expect(photoFrames()[0]).toHaveClass('rounded-lg', 'shadow-lg');
+    expect(photoFrames()[0]?.parentElement).toHaveClass('gap-2');
   });
 
   it('toggles between the scattered and the organised layout on click', () => {
@@ -30,9 +30,9 @@ describe('Vengeance UI/ImageCollage (vendored, unmodified)', () => {
     const root = container.firstElementChild as HTMLElement;
     fireEvent.click(root);
     // organised: the scattered shadows go
-    expect(frames().every((f) => !f.classList.contains('shadow-lg'))).toBe(true);
+    expect(photoFrames().every((f) => !f.classList.contains('shadow-lg'))).toBe(true);
     fireEvent.click(screen.getByRole('img', { name: 'Harbour' }));
-    expect(frames().every((f) => f.classList.contains('shadow-lg'))).toBe(true);
+    expect(photoFrames().every((f) => f.classList.contains('shadow-lg'))).toBe(true);
   });
 
   it('forwards the ref and native props, and still runs a caller onClick', () => {
@@ -44,6 +44,6 @@ describe('Vengeance UI/ImageCollage (vendored, unmodified)', () => {
     fireEvent.click(ref.current as HTMLElement);
     // props spread after the toggle handler, so a caller onClick replaces it
     expect(onClick).toHaveBeenCalledTimes(1);
-    expect(frames()[0]).toHaveClass('shadow-lg');
+    expect(photoFrames()[0]).toHaveClass('shadow-lg');
   });
 });

@@ -1,8 +1,8 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 // Storybook for the vendored Cult UI ToolbarExpandable (MIT), unmodified.
 import type { Meta, StoryObj } from '@storybook/react';
-import { expect, userEvent, within } from 'storybook/test';
 import { Database, KeyRound, Rocket } from 'lucide-react';
+import { expect, userEvent, within } from 'storybook/test';
 import ToolbarExpandable from './toolbar-expandable';
 
 const steps = [

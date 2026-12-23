@@ -45,13 +45,17 @@ describe('Vengeance UI/LightLines (vendored, unmodified)', () => {
   it('only moves the lights while the container is on screen', () => {
     const { container, unmount } = render(<LightLines />);
     // no IntersectionObserver stub reporting yet: happy-dom never reports, so nothing moves
-    act(() => vi.advanceTimersByTime(100));
+    act(() => {
+      vi.advanceTimersByTime(100);
+    });
     expect(lights(container).every((l) => l.style.transform === '')).toBe(true);
     unmount();
 
     stubIntersectionObserver();
     const { container: visible } = render(<LightLines />);
-    act(() => vi.advanceTimersByTime(100));
+    act(() => {
+      vi.advanceTimersByTime(100);
+    });
     const moved = lights(visible).map((l) => l.style.transform);
     expect(moved.every((t) => /^translateY\(-?[\d.]+px\)$/.test(t))).toBe(true);
   });
@@ -60,7 +64,9 @@ describe('Vengeance UI/LightLines (vendored, unmodified)', () => {
     stubIntersectionObserver();
     const disconnect = vi.spyOn(IntersectionObserver.prototype, 'disconnect');
     const { unmount } = render(<LightLines />);
-    act(() => vi.advanceTimersByTime(50));
+    act(() => {
+      vi.advanceTimersByTime(50);
+    });
     unmount();
     expect(window.cancelAnimationFrame).toHaveBeenCalled();
     expect(disconnect).toHaveBeenCalled();

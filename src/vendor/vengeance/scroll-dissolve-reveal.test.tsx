@@ -1,4 +1,5 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
+import type * as Fiber from '@react-three/fiber';
 import { render, screen } from '@testing-library/react';
 import { createRef, type ReactNode } from 'react';
 import { describe, expect, it, vi } from 'vitest';
@@ -6,7 +7,7 @@ import { ScrollDissolveReveal } from './scroll-dissolve-reveal';
 
 // happy-dom has no WebGL: the Canvas stand-in records its settings and skips the scene.
 vi.mock('@react-three/fiber', async (importOriginal) => ({
-  ...(await importOriginal<typeof import('@react-three/fiber')>()),
+  ...(await importOriginal<typeof Fiber>()),
   Canvas: ({ dpr, frameloop, gl }: { dpr: number; frameloop: string; gl: object; children: ReactNode }) => (
     <div data-testid='r3f-canvas' data-dpr={dpr} data-frameloop={frameloop} data-gl={JSON.stringify(gl)} />
   ),

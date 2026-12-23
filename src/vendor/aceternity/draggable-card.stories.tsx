@@ -1,8 +1,8 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 // Storybook for the vendored Aceternity UI Draggable Card (MIT), unmodified.
 import type { Meta, StoryObj } from '@storybook/react';
-import { SAMPLE_IMAGES } from './samples.fixture';
 import { DraggableCardBody, DraggableCardContainer } from './draggable-card';
+import { SAMPLE_IMAGES } from './samples.fixture';
 
 const meta: Meta<typeof DraggableCardBody> = { title: 'Aceternity/DraggableCard', component: DraggableCardBody, tags: ['autodocs'] };
 export default meta;

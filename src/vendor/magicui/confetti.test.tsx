@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 import { fireEvent, render, screen } from '@testing-library/react';
-import { describe, expect, it, vi } from 'vitest';
 import confetti from 'canvas-confetti';
+import { describe, expect, it, vi } from 'vitest';
 import { Confetti, ConfettiButton } from './confetti';
 
 // Keep the canvas-confetti library inert: happy-dom has no real canvas context.
