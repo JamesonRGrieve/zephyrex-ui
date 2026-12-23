@@ -25,7 +25,7 @@ edit.
 | **shadcn/ui** (new-york)            | MIT      | <https://github.com/shadcn-ui/ui> (registry <https://ui.shadcn.com/r/styles/new-york/>)      | `shadcn/`: every `registry:ui` item the new-york style serves (54), plus its `hooks/use-mobile` and `hooks/use-toast`. Items only published for the v4 styles are not vendored            |
 | **Motion Primitives** (ibelick)     | MIT      | <https://github.com/ibelick/motion-primitives> (`components/core/` + `hooks/`)               | `motion-primitives/`: full core set (33 components) + internal hooks (useClickOutside, usePreventScroll)                                                                                  |
 | **Magic UI** (magicuidesign)        | MIT      | <https://github.com/magicuidesign/magicui> (`apps/www/registry/magicui/`)                    | `magicui/`: full distinctive set (80, `dither` + `floating-3d-particles` from `2e61cc2`); `tweet-card` + `client-tweet-card` vendored as-is (need react-tweet + network)                  |
-| **Vengeance UI** (Ashutoshx7)       | MIT      | <https://github.com/Ashutoshx7/VengenceUI> (`src/components/ui/`)                            | `vengeance/`: 45 components, listed under _Vengeance UI components_ below                                                                                                                 |
+| **Vengeance UI** (Ashutoshx7)       | MIT      | <https://github.com/Ashutoshx7/VengenceUI> (`src/components/ui/`)                            | `vengeance/`: 69 components + `hooks/use-outside-click`, listed under _Vengeance UI components_ below                                                                                     |
 | **Watermelon UI** (WatermelonCorp)  | MIT      | <https://github.com/WatermelonCorp/watermelon-platform> (`src/components/ui/`)               | `watermelon/`: progressive-blur, resilient-image, kbd, file-explorer (+ its `lib/hugeicons` re-exports)                                                                                   |
 | **Aceternity UI** (Manu Arora)      | MIT      | <https://ui.aceternity.com/components> (registry `ui.aceternity.com/registry/`)              | `aceternity/`: every free (MIT) component the registry serves (111), including the canvas, WebGL and Three.js effects; Pro-tier blocks are not vendored                                   |
 | **Cult UI** (nolly-studio)          | MIT      | <https://github.com/nolly-studio/cult-ui> (`apps/www/registry/default/ui/`)                  | `cult-ui/`: 91 of the registry's components so far (in progress: those needing no new dependency first)                                                                                   |
@@ -47,7 +47,7 @@ byte for byte; the rest already matched.
 | shadcn/ui         | registry `styles/new-york`   | none changed (registry content lacks a trailing newline); the other 43 new-york items newly vendored                                                                                                                                                            |
 | Motion Primitives | `120f64f` (2026-09-28)       | none (all match)                                                                                                                                                                                                                                                |
 | Magic UI          | `b0b2e49` (2026-11-17)       | animated-circular-progress-bar, client-tweet-card, code-comparison, cool-mode, dia-text-reveal, dot-pattern, dotted-map, file-tree, icon-cloud, magic-card, particles, pixel-image, ripple-button, smooth-cursor, tweet-card, typing-animation, warp-background |
-| Vengeance UI      | `238ed97` (2026-11-23)       | candy-button; 34 more newly vendored on 2026-12-22 and 8 on 2026-12-23 from `bef59e3`                                                                                                                                                                           |
+| Vengeance UI      | `238ed97` (2026-11-23)       | candy-button; 34 more newly vendored on 2026-12-22 and 32 on 2026-12-23 from `bef59e3`                                                                                                                                                                          |
 | Watermelon UI     | `78338a9` (2026-11-23)       | none (all match); file-explorer + `lib/hugeicons` newly vendored on 2026-12-23 (identical at `f798896`)                                                                                                                                                         |
 | Aceternity UI     | registry `ui.aceternity.com` | none changed (all match, modulo trailing newline); the other 108 free components newly vendored                                                                                                                                                                 |
 | Cult UI           | `d71b142` (2026-10-28)       | bg-animate-button, gradient-heading, texture-button; 57 more newly vendored on 2026-12-05; 26 more on 2026-12-09; 5 more on 2026-12-10                                                                                                                          |
@@ -66,6 +66,18 @@ model-viewer, solar-system and tap-reveal.
 Then, with the #570 packages (2026-12-23), 8 more: github-button (with the
 liquid-gradient `Liquid` fill it imports), pricing-section, share-sheet,
 smooth-scroll, staggerText, stats-counter and testinomial-card2.
+Then 24 more (2026-12-23), on packages already present, with the
+`hooks/use-outside-click` hook that expandable-bento-grid imports (through the
+`@/hooks/` alias): agent-bento-grid, animated-button, animated-number,
+creepy-button, cursor-card, cyber-glitch-text, diagonal-carousel,
+expandable-bento-grid, flip-fade-text, folder-preview, gooey-search,
+image-collage, image-trail, interactive-book, masked-avatars,
+morphing-disclosure, perspective-carousel, pricing-tiers, research-bento-grid,
+scroll-dissolve-reveal, shared-tooltip-avatars, social-flip-button,
+spotlight-navbar and testimonials-card.
+`animated-tooltip` and `fluid-morph-bg` are held: one is "inspired by Codrops'
+Tooltip Animations" with the same shapes and names, the other carries Codrops
+morph path data, and Codrops' licence is not MIT, Apache or CC BY.
 `search-modal` is not vendored either: its header says it is ported from a
 CodeGrid search modal.
 `highlight-grid` is not vendored: its header says it is ported 1:1 from a
@@ -97,6 +109,18 @@ loads the CC0 Khronos Avocado sample). `solar-system`'s inline stylesheet sets
 default planets draw third-party logos (kept under #230). `liquid-ocean` calls
 `RectAreaLightUniformsLib.init()` at import time. `tap-reveal` keeps the hidden
 content in the DOM, so it must not hold secrets, as upstream notes.
+`spotlight-navbar` ships a styled-jsx `<style jsx>` block, as `border-beam`
+does, and uses Vengeance global classes (`spotlight-nav*`, `glass-border`).
+`morphing-disclosure` (export `MoriphingDisclosure`) toggles on a clickable
+`div` with no button role or keyboard handling, and has no "use client".
+`interactive-book`'s close button has no accessible name. `image-trail` and
+`masked-avatars` default to remote Unsplash and pravatar images.
+`social-flip-button`'s default icons are Font Awesome brands (CC BY 4.0).
+`folder-preview`'s default avatars point at `/folder-preview/user*.svg`, which
+upstream does not ship. `pricing-tiers`' default tiers reproduce another
+product's pricing copy, so its stories pass their own.
+`research-bento-grid`'s brand marks are Simple Icons through react-icons (CC0
+1.0); the marks are their owners' trademarks (kept under #230).
 
 Known upstream quirk, left as is: Aceternity `canvas-text` builds its default
 `colors` array on every render, so its colour effect re-runs forever unless the

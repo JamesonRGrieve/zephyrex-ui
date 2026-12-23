@@ -29,8 +29,12 @@ are retained here as required. No paid, noncommercial, or source-available
 | `@hugeicons/core-free-icons`  | MIT        | © Hugeicons — <https://github.com/hugeicons/hugeicons>                                                       |
 
 `react-icons` repackages third-party icon sets, each under its own license. The
-vendored components use Font Awesome Free brand icons (`FaGithub`, `FaXTwitter`),
+vendored components use Font Awesome Free brand icons (`FaDiscord`, `FaEnvelope`,
+`FaFacebook`, `FaGithub`, `FaInstagram`, `FaLinkedin`, `FaTwitter`, `FaXTwitter`),
 which are **CC BY 4.0**: icons by Fonticons, Inc. — <https://fontawesome.com/license/free>.
+They also use Simple Icons (`SiCloudflare`, `SiDocker`, `SiGithub`, `SiSupabase`,
+`SiVercel`), which are **CC0 1.0** — <https://simpleicons.org/>. The brand marks
+themselves remain their owners' trademarks.
 
 Additionally, the **forms** category re-exports **`@jgrieve/forms`** (the
 `dynamic-form` sibling library), which is **AGPL-3.0-or-later** — the same license

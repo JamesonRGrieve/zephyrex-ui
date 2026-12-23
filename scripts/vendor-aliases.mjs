@@ -15,7 +15,15 @@ export const VENDOR_ALIAS_PREFIXES = [
   ['@/components/ui/', ['src/vendor/shadcn', 'src/vendor/vengeance', 'src/vendor/aceternity']],
   ['@/registry/new-york/ui/', ['src/vendor/shadcn']],
   ['@/registry/new-york/hooks/', ['src/vendor/shadcn/hooks']],
-  ['@/hooks/', ['src/vendor/shadcn/hooks', 'src/vendor/motion-primitives/hooks', 'src/vendor/fancy/hooks']],
+  [
+    '@/hooks/',
+    [
+      'src/vendor/shadcn/hooks',
+      'src/vendor/motion-primitives/hooks',
+      'src/vendor/fancy/hooks',
+      'src/vendor/vengeance/hooks',
+    ],
+  ],
   ['@/utils/', ['src/vendor/fancy/utils']],
   ['@/registry/magicui/', ['src/vendor/magicui']],
   ['@/registry/default/ui/', ['src/vendor/cult-ui']],

@@ -33,7 +33,12 @@
       "@/registry/new-york/hooks/*": ["./src/vendor/shadcn/hooks/*"],
       "@/registry/new-york/lib/utils": ["./src/lib/utils"],
       "@/lib/hugeicons": ["./src/vendor/watermelon/lib/hugeicons"],
-      "@/hooks/*": ["./src/vendor/shadcn/hooks/*", "./src/vendor/motion-primitives/hooks/*", "./src/vendor/fancy/hooks/*"],
+      "@/hooks/*": [
+        "./src/vendor/shadcn/hooks/*",
+        "./src/vendor/motion-primitives/hooks/*",
+        "./src/vendor/fancy/hooks/*",
+        "./src/vendor/vengeance/hooks/*"
+      ],
       "@/utils/cn": ["./src/lib/utils"],
       "@/utils/*": ["./src/vendor/fancy/utils/*"],
       "@/registry/magicui/*": ["./src/vendor/magicui/*"],
